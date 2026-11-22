@@ -106,12 +106,22 @@ try {
     try {
       await goto(tab.cdp, BASE + target.path + QUERY);
 
+      // 开场动画与 Hero 逐词入场（docs/animation-proposal.md）是装饰性过渡，与页面语义无关。
+      // 审计前标记「本会话已播过」，若水合抢先了一步（幕布已在播）就轮询等它收场，
+      // 避免 axe 撞上半透明的中间帧造成 color-contrast 假阳性——与下面点亮 .reveal 同一思路：
+      // 审计的是「落定后的内容态」，不是动画过程。
+      await evaluate(tab.cdp, "try { sessionStorage.setItem('intro-played', '1'); } catch {}");
+      for (let i = 0; i < 26; i++) {
+        if (await evaluate(tab.cdp, "!document.querySelector('.intro')")) break;
+        await sleep(100);
+      }
+
       // 必须先点亮入场元素，否则 opacity:0 的内容会被 axe 当成不可见而跳过
       await evaluate(
         tab.cdp,
         "document.querySelectorAll('.reveal').forEach((n) => n.classList.add('in'))",
       );
-      await sleep(1400);
+      await sleep(2400);
 
       if (target.prepare) {
         await evaluate(tab.cdp, target.prepare);

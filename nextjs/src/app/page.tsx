@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
+import { HeroIntro } from '@/components/HeroIntro';
 import { Subscribe } from '@/components/Subscribe';
 import { WorksFilter } from '@/components/WorksFilter';
 import { PostList, SectionHead, Stats, Tag } from '@/components/ui';
@@ -19,55 +20,16 @@ export default function HomePage() {
       {/* ============ Hero：项目优先，紧凑排版 ============ */}
       <section className="section-plain">
         <div className="wrap grid grid-side hero">
+          {/* Hero 内容由客户端子组件编排逐词入场（建议三），外层容器与结构保持不变 */}
           <div className="rel reveal">
-            <span className="eyebrow">
-              <span className="dot" />
-              {site.job}
-              {site.location ? ` · 现居${site.location.split(' · ')[0]}` : ''}
-            </span>
-            <h1 className="display mt-5">
-              做 Agent 的工程，
-              <br />
-              也<span className="hl">量它的边界</span>。
-            </h1>
-            <p className="lede">
-              可以叫我 {site.name}，也可以叫我阿康。这个网站主要记录我的一些项目和思考，仅作分享，不做指导。
-              如果你碰巧路过，希望它能满足你的好奇心。
-            </p>
-
-            <div className="flex gap-3 wrap-gap mt-7">
-              <Link className="btn btn-solid" href="#works">
-                看看作品
-                <Icon name="arrow-r" size="xs" className="arw" style={{ width: 16, height: 10 }} />
-              </Link>
-              <Link className="btn" href="#posts">
-                读读文章
-              </Link>
-              <Link className="btn btn-ghost" href="/about">
-                关于我
-              </Link>
-            </div>
-
-            <div className="hero-meta mt-7">
-              <span className="item">
-                <Icon name="sprout" size="xs" />
-                <span className="body-sm">{works.length} 个项目上线</span>
-              </span>
-              <span className="item">
-                <Icon name="rings" size="xs" tone="sage" />
-                <span className="body-sm">{posts.length} 篇文章</span>
-              </span>
-              <span className="item">
-                <Icon name="moon" size="xs" />
-                <span className="body-sm">全部开源</span>
-              </span>
-            </div>
+            <HeroIntro worksCount={works.length} postsCount={posts.length} />
           </div>
 
           <div className="rel reveal">
-            <Icon name="sun" size="lg" className="orn-abs" style={{ right: -6, top: -26 }} />
-            <Icon name="branch" size="md" tone="sage" className="orn-abs" style={{ left: -14, bottom: 64 }} />
-            <Icon name="dots" size="sm" tone="ink" className="orn-abs" style={{ left: -4, top: 16 }} />
+            {/* data-parallax：滚动视差速率（建议六），越远的元素系数越小；ClientFx 统一驱动 */}
+            <Icon name="sun" size="lg" className="orn-abs" style={{ right: -6, top: -26 }} parallax={0.3} />
+            <Icon name="branch" size="md" tone="sage" className="orn-abs" style={{ left: -14, bottom: 64 }} parallax={0.5} />
+            <Icon name="dots" size="sm" tone="ink" className="orn-abs" style={{ left: -4, top: 16 }} parallax={0.8} />
 
             <div className="arch arch-tall rel portrait">
               <svg
@@ -111,7 +73,7 @@ export default function HomePage() {
               <span className="p-label">AGENT · RAG</span>
             </div>
 
-            <div className="stamp stamp-badge">
+            <div className="stamp stamp-badge" data-parallax="0.4">
               <svg viewBox="0 0 104 104" className="stamp-ring">
                 <defs>
                   <path id="stampArc" d="M52 52m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0" />

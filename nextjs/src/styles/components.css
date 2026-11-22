@@ -7,6 +7,7 @@
    5 按钮  6 标签与徽章  7 表单  8 卡片  9 引用与提示  10 代码
    11 数据与列表  12 时间线与目录  13 订阅区块  14 页脚与回到顶部
    15 详情页与正文排版  16 工具类与响应式  17 应用层补充（Next.js）
+   18 全站动效（开场揭幕 / 页面过渡 / 倾斜与磁性 / 数字与时间线 / 跑马灯 / 进度条）
    ========================================================================== */
 
 /* ---------- 1 基础重置 ---------- */
@@ -613,6 +614,9 @@ footer.site{padding:var(--sp-8) 0 var(--sp-9);}
   *{transition:none!important;animation:none!important;}
   html{scroll-behavior:auto;}
   .reveal{opacity:1;transform:none;}
+  /* JS 驱动的动效（motion 写入的内联样式）也在此一律视为终态（统一规范 2） */
+  .intro{display:none;}
+  .page-enter,.fx-in{opacity:1!important;transform:none!important;}
 }
 
 /* ---------- 17 应用层补充（Next.js） ---------- */
@@ -670,4 +674,91 @@ footer.site{padding:var(--sp-8) 0 var(--sp-9);}
 
 @media (max-width:860px){
   .skip-link{left:var(--gutter-sm);}
+}
+
+/* ---------- 18 全站动效（docs/animation-proposal.md：motion + 原生 hook） ----------
+   时长/缓动一律取 tokens.css 的 --dur-* / --ease-*（JS 侧经 src/lib/anim.ts 解析）；
+   JS 驱动的部分全部自带 prefers-reduced-motion 检查，上面的全局兜底负责 CSS 动画。 */
+
+/* 建议一 · 开场揭幕「暖木开幕」。data-intro="skip" 由 layout 的内联脚本在水合前写下
+   （本会话已播过 / reduced-motion），配合上面的 reduced-motion 块，幕布根本不会显示。 */
+.intro{position:fixed;inset:0;z-index:var(--z-intro);cursor:pointer;}
+.intro-layer{
+  position:absolute;left:0;right:0;top:0;
+  transition:transform var(--dur-intro-exit) var(--ease-curtain);
+}
+/* 三层底边各缩一档，露出叠色；揭幕时木色先走、米灰次之、暖白收尾（错峰交 CSS delay） */
+.intro-layer-bg{height:100%;background:var(--bg);}
+.intro-layer-alt{height:calc(100% - var(--sp-3));background:var(--bg-alt);}
+.intro-layer-wood{height:calc(100% - var(--sp-5));background:var(--wood);}
+.intro.is-exit .intro-layer{transform:translateY(-102%);}
+.intro.is-exit .intro-layer-alt{transition-delay:var(--dur-intro-layer);}
+.intro.is-exit .intro-layer-bg{transition-delay:calc(var(--dur-intro-layer) * 2);}
+
+/* 站名逐字 + 太阳盖章 */
+.intro-name{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:var(--ink);font-size:clamp(40px,6vw,64px);font-weight:var(--fw-medium);letter-spacing:.04em;
+}
+.intro-letter{display:inline-block;}
+.intro-sun{width:.72em;height:.72em;margin-left:var(--sp-3);color:var(--wood-dark);flex:none;}
+
+/* 建议四 · 卡片 3D 悬浮倾斜：--rx/--ry/--ty 由 useTilt 写入（rAF 节流，只动 transform）。
+   card-tilt / is-live / is-settling 全部由 hook 按需挂上——触摸设备与 reduced-motion
+   下这些类不存在，完全保留原有的平面 hover 与 .reveal 入场。 */
+.card.card-tilt .thumb{transition:transform var(--dur-3) var(--ease);}
+.card.card-tilt:hover .thumb{transform:scale(1.04);}
+.card.card-tilt.is-live,
+.card.card-tilt.is-settling{
+  transform:perspective(var(--tilt-perspective)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+  transition:transform var(--dur-tilt-follow) linear,border-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+/* 指针移开：弹性缓动回位（「带一点回弹」交给 transition） */
+.card.card-tilt.is-settling{
+  transition:transform var(--dur-tilt) var(--ease-spring),border-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+.card.card-tilt:hover{border-color:var(--wood-deep);box-shadow:var(--shadow-md);}
+
+/* 彩蛋一 · 磁性按钮：--mx/--my 由 useMagnetic 写入；基础态是恒等 transform，
+   悬停仍保留按钮自身的 --lift-hover 位移 */
+.btn.btn-magnet{transform:translate3d(var(--mx,0px),var(--my,0px),0);}
+.btn.btn-magnet:hover{transform:translate3d(var(--mx,0px),var(--my,0px),0) translateY(var(--lift-hover));}
+.btn.btn-magnet.is-live{
+  transition:transform var(--dur-tilt-follow) linear,background var(--dur-2) var(--ease),
+             border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease);
+}
+.btn.btn-magnet.is-settling{
+  transition:transform var(--dur-tilt) var(--ease-spring),background var(--dur-2) var(--ease),
+             border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease);
+}
+
+/* 建议五 · 统计数字滚动收尾：数完瞬间 scale 1.02→1（纯 CSS 动画，全局兜底已覆盖） */
+@keyframes stat-pop{from{transform:scale(1.02);}to{transform:scale(1);}}
+.stat .n.count-done{animation:stat-pop var(--dur-1) var(--ease);}
+
+/* 建议六 · 时间线生长：ClientFx 滚动中给 .timeline 写 --tl-progress 并给走过的条目挂
+   .passed；没有 JS / reduced-motion 时 .tl-live 不存在，整条竖线保持原样 */
+.timeline.tl-live::before{transform:scaleY(var(--tl-progress,0));transform-origin:top;}
+.timeline.tl-live li::before{transition:background var(--dur-2) var(--ease);}
+.timeline.tl-live li:not(.passed)::before{background:var(--muted-2);}
+
+/* 彩蛋三 · 公告条跑马灯：announce-clip 默认 display:contents，宽屏布局与原来完全一致；
+   窄屏且文字溢出时 ClientFx 挂 .is-marquee，两份文本无缝循环（副本 aria-hidden 不进读屏） */
+.announce .announce-clip{display:contents;}
+.announce .announce-copy{display:none;}
+.announce .announce-clip.nowrap-measure .announce-text{white-space:nowrap;}
+.announce.is-marquee{justify-content:flex-start;}
+.announce.is-marquee .announce-clip{display:flex;flex:1;min-width:0;overflow:hidden;}
+.announce.is-marquee .announce-text,
+.announce.is-marquee .announce-copy{
+  display:block;flex:none;white-space:nowrap;padding-right:var(--sp-3);
+  animation:announce-scroll var(--dur-marquee) linear infinite;
+}
+@keyframes announce-scroll{to{transform:translateX(-100%);}}
+
+/* 彩蛋二 · 阅读进度条：文章详情页顶部的 2px 木色细线，scaleX 随滚动填充，不占布局 */
+.read-bar{
+  position:fixed;left:0;top:0;z-index:var(--z-drawer);
+  width:100%;height:var(--readbar-h);background:var(--wood-deep);
+  transform:scaleX(0);transform-origin:0 50%;pointer-events:none;
 }

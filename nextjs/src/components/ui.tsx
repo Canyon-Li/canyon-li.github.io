@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/Icon';
+import { CountUp } from '@/components/ClientFx';
 import { CoverArt } from '@/components/CoverArt';
+import { TiltCard } from '@/components/TiltCard';
 import { formatDate, type Post, type Work, type WorkStatus } from '@/lib/types';
 
 /* ---------- 标签与徽章 ---------- */
@@ -102,7 +104,8 @@ export function Stats({ items }: { items: { value: string; label: string }[] }) 
     <div className="stat-grid">
       {items.map((item) => (
         <div className="stat" key={item.label}>
-          <div className="n num">{item.value}</div>
+          {/* CountUp 接管 .n 块：滚入视口时从 0 数到终值（建议五），SSR / reduced-motion 直接是终值 */}
+          <CountUp className="n num" value={item.value} />
           <div className="l">{item.label}</div>
         </div>
       ))}
@@ -187,7 +190,9 @@ export function Prose({ html, className = '' }: { html: string; className?: stri
 
 export function WorkCard({ work }: { work: Work }) {
   return (
-    <article className="card card-hover reveal" data-cat={work.category}>
+    // TiltCard（客户端组件）渲染 <article> 并接 useTilt（建议四）；
+    // 3D 倾斜只在鼠标 + 允许动效时启用，其余设备保持原有平面 hover
+    <TiltCard className="card card-hover reveal" data-cat={work.category}>
       <CoverArt work={work} />
       <div className="pad">
         <div className="flex-center gap-2">
@@ -215,7 +220,7 @@ export function WorkCard({ work }: { work: Work }) {
           </Link>
         </div>
       </div>
-    </article>
+    </TiltCard>
   );
 }
 

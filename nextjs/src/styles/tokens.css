@@ -116,6 +116,35 @@
   --lift-card:-3px;          /* 卡片悬停位移 */
   --shift-enter:14px;        /* 入场初始位移 */
 
+  /* ---------- 动效 · 进阶（全站动效升级，见 docs/animation-proposal.md 统一规范 1：
+     JS 驱动的动效也一律从这里取值，src/lib/anim.ts 负责解析） ---------- */
+  --ease-curtain:cubic-bezier(.76,0,.24,1);    /* 幕布滑出 */
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);  /* 带回弹的归位（倾斜、磁性、卡片收尾） */
+  --dur-intro-delay:200ms;   /* 幕布落定到站名浮现的停顿 */
+  --dur-intro-letter:80ms;   /* 开场站名逐字间隔 */
+  --dur-intro-stroke:600ms;  /* 太阳图标描线 */
+  --dur-intro-hold:400ms;    /* 站名完整后的停顿 */
+  --dur-intro-exit:320ms;    /* 单层幕布滑出视口 */
+  --dur-intro-layer:120ms;   /* 幕布层之间的错峰间隔 */
+  --dur-page:320ms;          /* 页面切换过渡 */
+  --shift-page:12px;         /* 页面切换初始位移 */
+  --dur-word:420ms;          /* Hero 逐词 / 开场站名逐字单步 */
+  --dur-stagger:40ms;        /* Hero 逐词间隔 */
+  --dur-follow:80ms;         /* 标题完成后各元素的梯次间隔 */
+  --shift-word:20px;         /* 逐词入场初始位移 */
+  --shift-intro:24px;        /* 开场站名逐字初始位移 */
+  --tilt-perspective:800px;  /* 卡片 3D 倾斜透视距离 */
+  --tilt-max:5deg;           /* 卡片最大倾斜角 */
+  --tilt-lift:4px;           /* 倾斜时的上浮距离 */
+  --dur-tilt-follow:60ms;    /* 倾斜 / 磁性跟随指针（短线性，消抖不拖尾） */
+  --dur-tilt:360ms;          /* 指针移开后的弹性回位 */
+  --magnet-radius:40px;      /* 磁性按钮吸附半径 */
+  --magnet-shift:6px;        /* 磁性按钮最大吸附位移 */
+  --dur-count:800ms;         /* 统计数字滚动 */
+  --parallax-max:24px;       /* 视差位移上限 */
+  --dur-marquee:9s;          /* 公告条跑马灯单份循环时长 */
+  --readbar-h:2px;           /* 阅读进度条高度 */
+
   /* ---------- 布局 ---------- */
   --maxw:1080px;             /* 内容容器最大宽 */
   --maxw-narrow:760px;       /* 长文正文容器 */
@@ -130,4 +159,5 @@
   --z-drawer:55;
   --z-top:60;
   --z-modal:70;              /* 搜索面板等全屏浮层，必须高于回到顶部 */
+  --z-intro:80;              /* 开场揭幕幕布，盖住一切且只在会话首次访问出现 */
 }

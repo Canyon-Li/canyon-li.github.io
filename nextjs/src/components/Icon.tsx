@@ -32,10 +32,12 @@ interface IconProps {
   /** 需要绝对定位等一次性微调时使用 */
   style?: CSSProperties;
   className?: string;
+  /** 滚动视差速率（建议六）：0.3–0.8，越小越「远」；缺省不参与视差 */
+  parallax?: number;
 }
 
 /** 装饰图形。默认 aria-hidden，因为它只承担装饰职责。 */
-export function Icon({ name, size = 'md', tone = 'wood', style, className = '' }: IconProps) {
+export function Icon({ name, size = 'md', tone = 'wood', style, className = '', parallax }: IconProps) {
   const toneClass = tone === 'sage' ? ' orn-sage' : tone === 'ink' ? ' orn-ink' : '';
   return (
     <svg
@@ -43,6 +45,7 @@ export function Icon({ name, size = 'md', tone = 'wood', style, className = '' }
       style={style}
       aria-hidden="true"
       focusable="false"
+      data-parallax={parallax !== undefined ? String(parallax) : undefined}
     >
       <use href={`#o-${name}`} />
     </svg>

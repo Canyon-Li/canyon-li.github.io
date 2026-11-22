@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Icon } from '@/components/Icon';
+import { ReadingProgress } from '@/components/ReadingProgress';
 import { Toc } from '@/components/Toc';
 import { Breadcrumb, Callout, PostList, PostNav, Prose, SectionHead, Tag } from '@/components/ui';
 import { formatDate, getPost, getPostNeighbors, getPosts, getPostsByTag } from '@/lib/content';
@@ -46,6 +47,9 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
 
   return (
     <>
+      {/* 彩蛋二：顶部阅读进度条（fixed 细线，不占布局，reduced-motion 下不启用） */}
+      <ReadingProgress />
+
       <div className="wrap post-head">
         <Breadcrumb items={[{ href: '/', label: '首页' }, { href: '/posts', label: '文章' }, { label: post.title }]} />
 
