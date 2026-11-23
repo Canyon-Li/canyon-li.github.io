@@ -289,6 +289,10 @@ export function Search() {
         onClick={() => setOpen(true)}
       >
         <Icon name="search" size="xs" />
+        <span className="nav-search-label">搜索</span>
+        <span className="kbd" aria-hidden="true">
+          ⌘K
+        </span>
       </button>
 
       {/* 面板用 portal 挂到 body：顶栏有 backdrop-filter，会给 position:fixed 重新建立包含块 */}

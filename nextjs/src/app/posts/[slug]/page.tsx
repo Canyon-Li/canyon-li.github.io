@@ -50,74 +50,51 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
       {/* 彩蛋二：顶部阅读进度条（fixed 细线，不占布局，reduced-motion 下不启用） */}
       <ReadingProgress />
 
-      <div className="wrap post-head">
-        <Breadcrumb items={[{ href: '/', label: '首页' }, { href: '/posts', label: '文章' }, { label: post.title }]} />
+      {/* 一页纸居中 + 目录住右留白：外壳 .post-shell 三列，正文在 2 列（680 居中），
+          目录 sticky 在 3 列留白里；≤1100px 视口目录收起、纸保持居中；纸外区块仍走 .wrap 1080px */}
+      <div className="post-shell">
+        <div className="post-main">
+          <div className="post-head">
+          <Breadcrumb items={[{ href: '/', label: '首页' }, { href: '/posts', label: '文章' }, { label: post.title }]} />
 
-        <div className="flex gap-2 wrap-gap mt-6">
-          {post.tags.map((tag) => (
-            <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
-              <Tag>{tag}</Tag>
-            </Link>
-          ))}
+          <div className="flex gap-2 wrap-gap mt-6">
+            {post.tags.map((tag) => (
+              <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
+                <Tag>{tag}</Tag>
+              </Link>
+            ))}
+          </div>
+
+          <h1 className="display mt-4">{post.title}</h1>
+
+          <p className="post-meta mt-5">
+            <span className="num">{formatDate(post.date)}</span>
+            <span className="dot-sep">·</span>
+            <span>约 {post.readingMinutes} 分钟读完</span>
+            {post.series ? (
+              <>
+                <span className="dot-sep">·</span>
+                <span>系列「{post.series}」</span>
+              </>
+            ) : null}
+            {post.updated ? (
+              <>
+                <span className="dot-sep">·</span>
+                <span>修订于 {formatDate(post.updated)}</span>
+              </>
+            ) : null}
+          </p>
+
+          <p className="lede">{post.summary}</p>
         </div>
 
-        <h1 className="display mt-4">{post.title}</h1>
+          <div className="post-body">
+            <Prose html={post.html} />
+          </div>
+        </div>
 
-        <p className="post-meta mt-5">
-          <span className="num">{formatDate(post.date)}</span>
-          <span className="dot-sep">·</span>
-          <span>约 {post.readingMinutes} 分钟读完</span>
-          {post.series ? (
-            <>
-              <span className="dot-sep">·</span>
-              <span>系列「{post.series}」</span>
-            </>
-          ) : null}
-          {post.updated ? (
-            <>
-              <span className="dot-sep">·</span>
-              <span>修订于 {formatDate(post.updated)}</span>
-            </>
-          ) : null}
-        </p>
-
-        <p className="lede">{post.summary}</p>
-      </div>
-
-      <div className="wrap grid grid-side post-body">
-        <Prose html={post.html} />
-
-        <aside className="sticky-side">
+        <aside className="post-toc sticky-side">
           <Toc items={post.toc} />
-
-          <div className="tile tile-tint mt-6">
-            <div className="h4">这篇文章</div>
-            <dl className="info-list mt-3">
-              <div className="row">
-                <dt>发布</dt>
-                <dd className="num">{formatDate(post.date)}</dd>
-              </div>
-              <div className="row">
-                <dt>篇幅</dt>
-                <dd>约 {post.readingMinutes} 分钟</dd>
-              </div>
-              {post.series ? (
-                <div className="row">
-                  <dt>系列</dt>
-                  <dd>{post.series}</dd>
-                </div>
-              ) : null}
-              <div className="row">
-                <dt>标签</dt>
-                <dd>{post.tags.join(' / ')}</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="note mt-5">
-            <Icon name="star" size="xs" style={{ position: 'absolute', left: -8, top: -10 }} />
-            文章没有评论。想说什么，写封信给我。
-          </div>
         </aside>
       </div>
 
@@ -141,6 +118,12 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
           <Callout tone="line" icon="info" className="mt-7">
             这篇文章对你有用的话，欢迎转发；注明出处即可，不用先问我。
           </Callout>
+
+          {/* 便签从侧栏迁来（侧栏随双栏骨架一起撤掉）；限宽与读文列对齐，避免拉满 1080px 变横幅 */}
+          <div className="note mt-5" style={{ maxWidth: 'var(--maxw-reading)' }}>
+            <Icon name="star" size="xs" style={{ position: 'absolute', left: -8, top: -10 }} />
+            文章没有评论。想说什么，写封信给我。
+          </div>
         </div>
       </section>
     </>

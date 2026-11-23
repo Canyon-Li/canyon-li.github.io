@@ -2,7 +2,7 @@
    页面级样式（Next.js 应用层）
    令牌在 src/styles/tokens.css，通用组件在 src/styles/components.css。
    本文件只放「某个页面独有的结构样式」——通用组件一律回 components.css 改。
-   目录：A 页头  B 首页 Hero  C 满宽色带（近况条 / 引用插页）与数据带
+   目录：A 页头  B 首页 Hero  C 近况条与数据带
         D 项目列表与详情（含首页精选项目的错位栅格）  E 文章页  F 关于页
         G 表单与标签  H 搜索  I 响应式
    ========================================================================== */
@@ -45,18 +45,9 @@
 .now-bar .text{color:var(--ink-soft);font-size:var(--fs-sm);}
 .now-bar .more{margin-left:auto;}
 
-.stats-band{padding-top:56px;padding-bottom:56px;}
+.stats-band{padding-top:var(--sp-7);padding-bottom:var(--sp-7);}
 
-/* 引用插页：满宽木色色带 + 极窄栏宽。
-   它在长页面里承担「一次章节停顿」——上下留白明显大于相邻区块，滚到这里会停一下。
-   注意**不要**做成「正好一屏」：那会在页面上留一个空洞，比屏幕略矮反而更稳。
-   另：居中的引用不需要左侧竖线，`blockquote.pull` 的 border-left 是给左对齐正文用的，
-   在居中版式里它会脱离文字、变成一道孤立的竖线（木色浅底上尤其明显）。 */
-.quote-band{background:var(--wood-tint);padding:clamp(96px,16vw,208px) 0;}
-.quote-band .wrap-narrow{max-width:600px;}
-.quote-band .quote-lg{font-size:clamp(23px,3.2vw,33px);line-height:1.55;}
-.quote-band .pull{border-left:0;padding-left:0;}
-.quote-band .pull cite{color:var(--ink-soft);}
+/* 引用插页已随引用带降级移除：大字引用回到 .quote-lg（关于页 F 节），行内引用用 blockquote.pull */
 
 /* ---------- D 项目列表与详情 ---------- */
 
@@ -124,8 +115,24 @@
 }
 
 /* ---------- E 文章页 ---------- */
+/* 一页纸居中 + 目录住右侧留白：外壳加宽到 --maxw-post，三列 [留白 | 680 纸 | 留白]，
+   目录 sticky 在右留白里、不进正文格局（纸感与批三一致，目录又常在）。
+   视口 ≤1100px 时右留白放不下目录：收起目录，纸保持居中。
+   纸外区块（相关文章、PostNav、转发提示）仍走 .wrap 1080px */
+.post-shell{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,var(--maxw-reading)) minmax(0,1fr);
+  max-width:var(--maxw-post);margin:0 auto;padding:0 var(--gutter);align-items:start;
+}
+.post-main{grid-column:2;}
+.post-toc{grid-column:3;justify-self:start;width:100%;max-width:220px;}
 .post-head{padding-top:56px;padding-bottom:var(--sp-7);}
-.post-body{padding-top:var(--sp-7);padding-bottom:var(--sp-9);}
+.post-body{padding-top:0;padding-bottom:var(--sp-9);}
+
+@media (max-width:1100px){
+  .post-shell{grid-template-columns:minmax(0,var(--maxw-reading));justify-content:center;}
+  .post-toc{display:none;}
+}
 
 /* ---------- F 关于页 ---------- */
 .about-row{
@@ -136,7 +143,7 @@
 .about-row dt{color:var(--muted);}
 
 /* 大字引用 */
-.quote-lg{border:0;padding:0;font-size:clamp(20px,2.6vw,27px);line-height:1.7;}
+.quote-lg{font-family:var(--font-serif);border:0;padding:0;font-size:clamp(20px,2.6vw,27px);line-height:1.7;}
 
 /* ---------- G 表单与标签 ---------- */
 .form-note{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--sp-3);min-height:1.5em;}
@@ -145,15 +152,23 @@
 
 /* ---------- H 搜索 ---------- */
 
-/* 顶栏里的触发按钮：图标按钮 44px（规范 07 节） */
+/* 顶栏里的搜索触发：视觉是「假输入框」（图标 + 搜索 + ⌘K），实际仍是 <button>，
+   aria-label / aria-haspopup 等语义不变。≤640px 折回纯图标形态（触屏没有 ⌘K） */
 .nav-search{
-  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
-  border:var(--bw-line) solid transparent;background:transparent;border-radius:var(--r-full);
-  color:var(--ink-soft);cursor:pointer;
-  transition:background var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),
-             color var(--dur-1) var(--ease);
+  display:flex;align-items:center;gap:8px;
+  width:190px;height:34px;padding:0 8px 0 12px;
+  border:var(--bw-line) solid var(--line);background:var(--surface);
+  border-radius:var(--r-sm);color:var(--muted);font-size:var(--fs-sm);
+  cursor:pointer;text-align:left;
+  transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease);
 }
-.nav-search:hover{background:var(--surface);border-color:var(--hair-strong);color:var(--ink);}
+.nav-search:hover{border-color:var(--hair-strong);color:var(--ink);}
+.nav-search .kbd{margin-left:auto;}
+
+@media (max-width:640px){
+  .nav-search{width:44px;height:44px;padding:0;justify-content:center;background:transparent;border-color:transparent;border-radius:var(--r-full);}
+  .nav-search .nav-search-label,.nav-search .kbd{display:none;}
+}
 
 .search-panel{
   position:fixed;inset:0;z-index:var(--z-modal);

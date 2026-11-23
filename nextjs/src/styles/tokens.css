@@ -48,20 +48,26 @@
 
   /* ---------- 颜色 · 描边 ---------- */
   --hair-soft:rgba(51,48,44,.07);   /* 底纹网格线 */
-  --hair:rgba(51,48,44,.12);        /* 默认发丝线 */
+  --hair:rgba(51,48,44,.12);        /* 默认发丝线 · 内容内部的弱线 */
+  --line:#DFCDB4;                   /* 结构实线 · 暖棕，外框（区块/顶栏分隔）专用，比 --hair 更实、比 --wood-deep 更哑；
+                                       装饰用途，不要求 3:1（1.4.11 不适用） */
   --hair-strong:rgba(51,48,44,.24); /* 强调描边 · 按钮、标签、卡片边（装饰，不要求 3:1） */
   --hair-field:rgba(51,48,44,.57);  /* 表单控件描边 · 唯一要过 1.4.11 的发丝线（≥3:1） */
 
   /* ---------- 字体 ---------- */
   --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-serif:Georgia,"Times New Roman","Source Han Serif SC","Noto Serif CJK SC","Songti SC",SimSun,serif;
+  /* 纯系统衬线栈：拉丁交给 Georgia，中文按平台落到思源宋 / 宋体。
+     未来可选自托管子集化的思源宋体，统一中英文的衬线形；在那之前不加载任何字体文件。 */
   --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  --fs-display:clamp(32px,4.4vw,50px);
-  --fs-h2:22px;
-  --fs-h3:17px;
-  --fs-h4:15px;
-  --fs-lg:16.5px;
+  --fs-display:clamp(28.8px,19.2px + 3vw,44.8px); /* H1：参考站同款公式，上限从 50 收到 44.8 */
+  --fs-h2:20px;              /* 区块标题（原 22） */
+  --fs-h3:16px;              /* 卡片与列表标题（原 17） */
+  --fs-h4:14.5px;            /* 小标题（原 15） */
+  --fs-lg:16px;              /* lede 等强调正文（原 16.5） */
   --fs-body:16px;
+  --fs-reading:19px;         /* 长文正文字号（衬线轨）；参考站读文同为 19px，不随这轮 UI 缩字 */
   --fs-sm:13.5px;
   --fs-xs:12.5px;
   --fs-cap:12px;
@@ -69,10 +75,12 @@
 
   --lh-tight:1.26;
   --lh-normal:1.75;
+  --lh-reading:1.7;          /* 读文行高；参考站 1.65 对拉丁合适，中文收在 1.7 兼顾密度与易读 */
   --lh-loose:1.9;
 
-  --fw-regular:400;          /* 唯一正文与标题字重之二 */
-  --fw-medium:500;           /* 禁止 600 / 700 */
+  --fw-regular:400;          /* 正文字重 */
+  --fw-medium:500;           /* 次强调 · 注意：宋体/雅黑等中文字体没有真实 500 档，会落回 400 渲染 */
+  --fw-bold:700;             /* 标题专用 · 中文字体没有 500 档，标题必须用 700 才能与正文拉开粗细 */
 
   --measure:46ch;            /* 段落行宽上限 */
   --measure-wide:72ch;       /* 长文正文行宽上限（约 720px） */
@@ -148,6 +156,8 @@
   /* ---------- 布局 ---------- */
   --maxw:1080px;             /* 内容容器最大宽 */
   --maxw-narrow:760px;       /* 长文正文容器 */
+  --maxw-reading:680px;      /* 读文列宽，对应 swyx.io 的 min(72ch,42.5rem)，中文 19px 下约 36 字/行 */
+  --maxw-post:1240px;        /* 文章页外壳：680 纸居中 + 两侧留白，目录住右留白（≤1100px 视口收起目录） */
   --gutter:32px;             /* 桌面左右留白 */
   --gutter-sm:22px;          /* 移动端左右留白 */
   --grid-gap:var(--sp-5);    /* 栅格间距 */

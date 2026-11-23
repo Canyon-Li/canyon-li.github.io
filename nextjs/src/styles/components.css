@@ -31,7 +31,9 @@ hr{border:0;border-top:var(--bw-line) solid var(--hair);margin:var(--sp-7) 0;}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);}
 .wrap-narrow{max-width:var(--maxw-narrow);margin:0 auto;padding:0 var(--gutter);}
 
-.section{padding:var(--sp-9) 0;border-bottom:var(--bw-line) solid var(--hair);}
+/* 区块外框用实线（--line），内容内部的弱线（列表、dl）仍用 --hair：
+   「外框实线、内部弱线」两层，参考 swyx.io 的分隔分层 */
+.section{padding:var(--sp-8) 0;border-bottom:var(--bw-line) solid var(--line);}
 .section-plain{border-bottom:0;}
 .section-tight{padding:var(--sp-7) 0;}
 
@@ -43,10 +45,11 @@ hr{border:0;border-top:var(--bw-line) solid var(--hair);margin:var(--sp-7) 0;}
 .eyebrow .dot{width:8px;height:9px;border-radius:999px 999px 0 0;background:var(--sage);flex:none;}
 .eyebrow .dot-wood{background:var(--wood-deep);}
 
-.display{font-size:var(--fs-display);line-height:var(--lh-tight);font-weight:var(--fw-medium);letter-spacing:-.01em;}
-.h2{font-size:var(--fs-h2);font-weight:var(--fw-medium);letter-spacing:.01em;}
-.h3{font-size:var(--fs-h3);font-weight:var(--fw-medium);}
-.h4{font-size:var(--fs-h4);font-weight:var(--fw-medium);}
+/* 衬线三轨制（参考 swyx.io）：标题轨 / 正文轨用衬线，UI 轨（lede、按钮、卡片标题、列表行）保持 sans */
+.display{font-family:var(--font-serif);font-size:var(--fs-display);line-height:var(--lh-tight);font-weight:var(--fw-bold);letter-spacing:-.01em;}
+.h2{font-family:var(--font-serif);font-size:var(--fs-h2);font-weight:var(--fw-bold);letter-spacing:.01em;}
+.h3{font-size:var(--fs-h3);font-weight:var(--fw-bold);}
+.h4{font-size:var(--fs-h4);font-weight:var(--fw-bold);}
 .lede{margin-top:var(--sp-5);max-width:var(--measure);color:var(--ink-soft);font-size:var(--fs-lg);line-height:var(--lh-loose);}
 .body-sm{font-size:var(--fs-sm);color:var(--muted);line-height:var(--lh-normal);}
 .mono{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.02em;}
@@ -151,23 +154,36 @@ header.site{
   position:sticky;top:0;z-index:var(--z-header);
   background:rgba(251,248,243,.88);
   backdrop-filter:saturate(180%) blur(12px);
-  border-bottom:var(--bw-line) solid var(--hair);
+  border-bottom:var(--bw-line) solid var(--line);
 }
 .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);height:72px;}
-.brand{display:flex;align-items:center;gap:var(--sp-3);font-weight:var(--fw-medium);letter-spacing:.02em;}
+/* 品牌轨：站名走衬线 + 木色文字（对比度 5.2:1 达标）；.mark 拱形 C 自带配色不受影响。
+   字号锁在 --fs-h3，不跟随 --fs-reading 级联——读文字号上调时站名不跟着变大 */
+.brand{
+  display:flex;align-items:center;gap:var(--sp-3);
+  font-family:var(--font-serif);font-size:var(--fs-h3);
+  font-weight:var(--fw-medium);color:var(--wood-dark);letter-spacing:-.01em;
+}
 .mark{
   width:30px;height:30px;border-radius:9px;background:var(--wood);
   display:flex;align-items:center;justify-content:center;
   font-size:14px;color:#4A3A26;font-weight:var(--fw-medium);
 }
-.nav-links{display:flex;gap:var(--sp-6);font-size:14.5px;color:var(--ink-soft);}
-.nav-links a{position:relative;padding:4px 0;transition:color var(--dur-1) var(--ease);}
+.nav-links{display:flex;gap:var(--sp-5);font-size:14.5px;color:var(--ink-soft);}
+/* hover 胶囊：边框恒在（transparent），hover 才显形，避免布局位移；::after 下划线展开是本站自有母题，保留 */
+.nav-links a{
+  position:relative;padding:2px 10px;
+  border:var(--bw-line) solid transparent;border-radius:var(--r-sm);
+  transition:color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease);
+}
 .nav-links a::after{
-  content:"";position:absolute;left:0;bottom:-2px;height:1.5px;width:0;
+  content:"";position:absolute;left:10px;bottom:0;height:1.5px;width:0;
   background:var(--wood-deep);transition:width var(--dur-3) var(--ease);
 }
-.nav-links a:hover{color:var(--ink);}
-.nav-links a:hover::after,.nav-links a[aria-current="page"]::after{width:100%;}
+.nav-links a:hover{color:var(--ink);border-color:var(--line);}
+.nav-links a:hover::after,.nav-links a[aria-current="page"]::after{width:calc(100% - 20px);}
+.nav-links a[aria-current="page"]{font-weight:var(--fw-medium);}
+.nav-links a[aria-current="page"]::after{background:var(--wood-strong);}
 .nav-actions{display:flex;align-items:center;gap:var(--sp-3);}
 .nav-toggle{
   display:none;width:44px;height:44px;border:var(--bw-line) solid var(--hair-strong);
@@ -347,7 +363,7 @@ header.site{
 /* ---------- 9 引用与提示 ---------- */
 blockquote.pull{
   border-left:2px solid var(--wood);padding-left:var(--sp-5);
-  font-size:19px;line-height:1.8;color:var(--ink);
+  font-family:var(--font-serif);font-size:19px;line-height:1.8;color:var(--ink);
 }
 blockquote.pull cite{display:block;margin-top:var(--sp-3);font-size:var(--fs-sm);color:var(--muted);font-style:normal;}
 
@@ -477,7 +493,10 @@ blockquote.pull cite{display:block;margin-top:var(--sp-3);font-size:var(--fs-sm)
 .subscribe .input{flex:1;min-width:220px;}
 
 /* ---------- 14 页脚与回到顶部 ---------- */
-footer.site{padding:var(--sp-8) 0 var(--sp-9);}
+footer.site{
+  padding:var(--sp-8) 0 var(--sp-9);
+  border-top:var(--bw-line) solid var(--wood-deep); /* 页脚金色顶线，页面的收笔 */
+}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.8fr));gap:var(--sp-8);}
 .foot-grid h4{font-size:var(--fs-sm);color:var(--muted);font-weight:var(--fw-medium);letter-spacing:.06em;margin-bottom:var(--sp-4);}
 .foot-grid ul li{padding:6px 0;}
@@ -527,17 +546,21 @@ footer.site{padding:var(--sp-8) 0 var(--sp-9);}
 .figure{margin:var(--sp-6) 0;}
 .figcaption{font-size:var(--fs-micro);color:var(--muted);margin-top:var(--sp-2);line-height:1.7;}
 
-/* 正文排版：长文用，行宽 ≤ 72ch */
-.prose{font-size:var(--fs-body);line-height:var(--lh-loose);color:var(--ink-soft);max-width:var(--measure-wide);}
-.prose > * + *{margin-top:var(--sp-5);}
-.prose h2{font-size:var(--fs-h2);font-weight:var(--fw-medium);color:var(--ink);line-height:1.5;margin-top:var(--sp-8);}
-.prose h3{font-size:var(--fs-h3);font-weight:var(--fw-medium);color:var(--ink);line-height:1.55;margin-top:var(--sp-7);}
-.prose h4{font-size:var(--fs-h4);font-weight:var(--fw-medium);color:var(--ink);margin-top:var(--sp-6);}
-.prose strong{font-weight:var(--fw-medium);color:var(--ink);}
+/* 正文排版：长文用，行宽 ≤ --maxw-reading（680px 读文列）。正文轨整体走衬线（--fs-reading 比 sans 正文大一档，
+   衬线在中文字号偏小时会发虚），代码 / 行内码仍强制 mono */
+.prose{font-family:var(--font-serif);font-size:var(--fs-reading);line-height:var(--lh-reading);color:var(--ink-soft);max-width:var(--maxw-reading);}
+.prose > * + *{margin-top:1.25em;} /* 段距跟随读文字号缩放，参考站同为 1.25em */
+/* h2/h3 的前距用 em 跟随字号缩放（1.65/1.6 是参考站实测值）。
+   文章内标题不沿用界面标题令牌（--fs-h2/h3/h4 已按界面刻度缩小，会掉到 19px 正文之下造成层级倒挂），
+   改为随读文字号的 em 阶：h2 1.25em、h3 1.1em、h4 1em（与正文同大，靠字重区分），保证层级单调 */
+.prose h2{font-family:var(--font-serif);font-size:1.25em;font-weight:var(--fw-bold);color:var(--ink);line-height:1.5;margin-top:1.65em;}
+.prose h3{font-family:var(--font-serif);font-size:1.1em;font-weight:var(--fw-bold);color:var(--ink);line-height:1.55;margin-top:1.6em;}
+.prose h4{font-family:var(--font-serif);font-size:1em;font-weight:var(--fw-bold);color:var(--ink);margin-top:var(--sp-6);}
+.prose strong{font-weight:var(--fw-bold);color:var(--ink);}
 .prose a{color:var(--wood-dark);border-bottom:var(--bw-line) solid var(--hair-strong);transition:border-color var(--dur-1) var(--ease);}
 .prose a:hover{border-color:var(--wood-dark);}
 .prose ul{padding-left:var(--sp-5);}
-.prose ul > li{list-style:none;position:relative;padding:var(--sp-1) 0;}
+.prose ul > li{list-style:none;position:relative;padding:0;} /* 列表项间距交给行高，不再另加内边距 */
 .prose ul > li::before{content:"";position:absolute;left:calc(-1 * var(--sp-4));top:15px;width:5px;height:5px;border-radius:50%;background:var(--wood-deep);}
 .prose ol{counter-reset:p;padding-left:var(--sp-6);}
 .prose ol > li{list-style:none;position:relative;counter-increment:p;padding:var(--sp-1) 0;}
@@ -548,7 +571,7 @@ footer.site{padding:var(--sp-8) 0 var(--sp-9);}
 .prose pre{
   background:var(--bg-alt);border:var(--bw-hair) solid var(--hair);border-radius:var(--r-md);
   padding:var(--sp-5);overflow-x:auto;font-family:var(--font-mono);
-  font-size:var(--fs-xs);line-height:1.85;color:var(--ink-soft);
+  font-size:var(--fs-sm);line-height:1.85;color:var(--ink-soft);
 }
 .prose img{border-radius:var(--r-md);border:var(--bw-hair) solid var(--hair);}
 .prose hr{margin:var(--sp-8) 0;}
@@ -647,10 +670,12 @@ footer.site{padding:var(--sp-8) 0 var(--sp-9);}
 .prose pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit;}
 .prose blockquote{
   border-left:2px solid var(--wood);padding-left:var(--sp-5);
-  font-size:var(--fs-lg);color:var(--ink);line-height:1.8;
+  font-size:var(--fs-reading);color:var(--ink);line-height:1.8;
 }
 .prose blockquote p + p{margin-top:var(--sp-4);}
-.prose table{width:100%;border-collapse:collapse;font-size:14px;}
+/* 表格与 pre 同一溢出策略：display:block 才能让 overflow-x 生效（width:100% 在
+   table 的自身 display 下会被表格布局吞掉），内容真的放不下时横向滚动而不是撑破读文列 */
+.prose table{display:block;overflow-x:auto;width:100%;border-collapse:collapse;font-size:14px;}
 .prose th{
   text-align:left;font-weight:var(--fw-medium);font-size:var(--fs-sm);color:var(--muted);
   padding:12px var(--sp-4);border-bottom:var(--bw-line) solid var(--hair-strong);

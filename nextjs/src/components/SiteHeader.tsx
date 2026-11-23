@@ -66,9 +66,6 @@ export function SiteHeader() {
 
         <div className="nav-actions">
           <Search />
-          <Link className="btn btn-sm hide-sm" href="/#subscribe">
-            订阅更新
-          </Link>
           <button
             ref={toggleRef}
             className="nav-toggle"
@@ -97,7 +94,6 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link href="/#subscribe">订阅更新</Link>
         </nav>
       </div>
     </header>

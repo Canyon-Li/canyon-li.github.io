@@ -25,6 +25,7 @@ export const site = {
     { href: '/posts', label: '文章' },
     { href: '/about', label: '关于' },
     { href: '/about#contact', label: '联系' },
+    { href: '/#subscribe', label: '订阅' },
   ],
   /**
    * 固定标签集（规范 14 节：不新造同义词）。
