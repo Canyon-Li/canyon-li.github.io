@@ -1,7 +1,8 @@
 # Canyon · 个人网站（Next.js 版）
 
-把 `../` 里的静态原型（`index.html` / `works.html` / `work.html` / `components.html`）
-落地成一个真实可运行、可部署的项目。设计语言与 `../DESIGN.md` 一致：**北欧暖木**。
+把静态原型（`index.html` / `works.html` / `work.html` / `components.html`）
+落地成一个真实可运行、可部署的项目。设计语言：**北欧暖木**。
+原型稿与设计文档 `DESIGN.md` 已移入本地存档 `pastDocs/`，不进仓库。
 
 ## 技术栈
 
@@ -11,6 +12,7 @@
 | UI | React 19 |
 | 语言 | TypeScript（strict） |
 | 内容 | 本地 Markdown + `gray-matter` + `marked` |
+| 动效 | motion（ex-Framer Motion）+ 手写指针 hook |
 | 输出 | `output: 'export'` —— 纯静态，可丢到任何静态托管 |
 
 没有运行时服务端：文章与项目在构建时读盘、渲染成 HTML。所以 `next start` 不可用，
@@ -58,7 +60,7 @@ best-practice 只提示。改颜色令牌之后**必须重跑**——`--muted` �
 
 `a11y.mjs` 用的是 axe-core，而 **axe-core 完全不检查 WCAG 1.4.11**（非文字对比度）——
 它要判断「这个像素是不是传达信息所必需的」，机器判不了。`contrast.mjs` 也不行：
-它只算令牌两两之间的比值，不知道谁挨着谁。所以 DESIGN.md 10 节那条待办一直卡着，
+它只算令牌两两之间的比值，不知道谁挨着谁。所以 pastDocs/DESIGN.md 10 节那条待办一直卡着，
 因为没人真的枚举过**哪些边界需要 3:1**，只有两个估出来的数。
 
 这个脚本把每个候选边界的**实际渲染色**读出来：
@@ -80,7 +82,7 @@ CHROME=/path/to/chrome node scripts/nontext-contrast.mjs --simulate # 注入候�
 
 每条边界按 1.4.11 的例外条款分类成「必须达标 / 需定夺 / 例外」并写明依据。
 
-**2026-09-29 结论已定并落地（DESIGN.md 10 节方案 A）：拆出 `--hair-field` /
+**2026-09-29 结论已定并落地（pastDocs/DESIGN.md 10 节方案 A）：拆出 `--hair-field` /
 `--wood-strong` 两个令牌，只给表单控件、勾选框和焦点指示用。** 所以「必须达标」4 项
 现在全部达标（3.07 / 3.07 / 3.34 / 3.58），脚本也随之从报告工具升级成**闸门**——
 有「必须达标」项回退就退出 1，和 `contrast.mjs` / `a11y.mjs` 一致。
@@ -109,7 +111,8 @@ content/
   posts/*.md            文章（frontmatter + 正文）
 src/
   app/
-    layout.tsx          全站外壳：精灵、公告条、顶栏、页脚、客户端效果
+    layout.tsx          全站外壳：开场揭幕、精灵、公告条、顶栏、页脚、客户端效果
+    template.tsx        页面切换过渡（每次导航重新挂载，主内容淡入上移）
     globals.css         页面级样式（页头、Hero、详情页布局…）
     page.tsx            首页
     works/page.tsx            项目列表（筛选 + 网格/列表切换）
@@ -128,12 +131,17 @@ src/
     Sprite.tsx          内联 SVG 图形精灵（同文档 <use>）
     Icon.tsx            装饰图形
     ui.tsx              Tag / Badge / MetaRow / Stats / PostList / Cover / Prose / WorkCard…
-    CoverArt.tsx        项目封面：六个拱形构图家族（家族按列表序号轮转分配，见 DESIGN.md §08）
+    CoverArt.tsx        项目封面：六个拱形构图家族（家族按列表序号轮转分配，见 pastDocs/DESIGN.md §08）
     SiteHeader.tsx      顶栏 + 移动端抽屉（Esc 关闭、滚动锁定）
     SiteFooter.tsx      页脚
+    IntroCurtain.tsx    开场揭幕「暖木开幕」（每会话一次、可点击跳过、播完自移除）
+    HeroIntro.tsx       首页 Hero 入场编排：标题逐词、副标题与按钮梯次跟进
     Search.tsx          全站搜索面板（Cmd/Ctrl+K，portal 挂到 body）
     useFocusTrap.ts     浮层共用的焦点陷阱与滚动锁定
-    ClientFx.tsx        滚动入场 + 回到顶部
+    ClientFx.tsx        滚动入场 + 回到顶部 + 视差/时间线生长/数字滚动/跑马灯开关
+    TiltCard.tsx        项目卡片的 3D 倾斜容器
+    useTilt.ts          卡片倾斜 + 磁性按钮的手写 hook（触摸设备与 reduced-motion 不启用）
+    ReadingProgress.tsx 文章详情页顶部的阅读进度条
     Toc.tsx             本页目录（滚动高亮）
     WorksFilter.tsx     项目筛选与视图切换
     Subscribe.tsx       订阅区块
@@ -141,6 +149,7 @@ src/
     site.ts             站点配置与历程
     content.ts          Markdown 读取、渲染、目录、上下篇、标签（仅服务端）
     types.ts            客户端可用的类型、COVER_FAMILIES 与 formatDate（不含 node:fs）
+    anim.ts             动效令牌解析（tokens.css → JS），reduced-motion / 触摸设备检测
   styles/
     tokens.css          设计令牌（单一来源）
     components.css      组件样式（只消费令牌）
@@ -179,7 +188,7 @@ repo: https://github.com/…  # 可选
 metrics:
   - value: 400+
     label: 使用者
-relatedPosts: [local-first]
+relatedPosts: [wordpress-to-static]
 ---
 ```
 
@@ -195,9 +204,10 @@ relatedPosts: [local-first]
 title: 标题
 date: 2026-09-29
 summary: 摘要（列表与 RSS 都用它）
-tags: [设计, 技术]     # 用 site.ts 里那五个固定标签，别新造同义词
+tags: [设计, 技术]     # 用 site.ts 里的固定标签，别新造同义词
 updated: 2026-10-02    # 可选
 series: 系列名          # 可选
+featured: true         # 可选：true 才会出现在首页文章区（一篇都没有时整个区块收起）
 draft: false           # true 则不出现在任何列表与 RSS 里
 ---
 ```
@@ -272,7 +282,7 @@ NEXT_PUBLIC_SITE_URL=https://你的域名 npm run build
 看起来挺合理——但 AA 对「大字」的定义是 **≥24px，或 ≥18.66px 且加粗**，
 14px 属于正文，一律要 4.5:1。这条规则本身就是错的，于是全站 707 处小字
 （日期、序号、图注、目录、表头、订阅说明）全都不达标。
-改成 `#6C655D`（5.1:1）后归零。**任何颜色令牌改动后都要跑 `npm run a11y`。**
+改成 `#6C655D`（5.4:1）后归零。**任何颜色令牌改动后都要跑 `npm run a11y`。**
 顺带一提：axe 默认会跳过 `opacity:0` 的元素，所以审计脚本必须先点亮 `.reveal`，
 否则会假通过。
 
@@ -299,7 +309,7 @@ WCAG 对不同角色的门槛不同：1px 的线只要 3:1（1.4.11 非文字对
 
 **做法是按角色拆令牌，不是把值一起调黑**：新增 `--hair-field: rgba(51,48,44,.57)`
 只给表单控件用，`--hair-strong` 保持 .24 不动。木色同理（`--wood-deep` 装饰 /
-`--wood-strong` 达标）。2026-09-29 已落地，见 DESIGN.md 10 节。
+`--wood-strong` 达标）。2026-09-29 已落地，见 pastDocs/DESIGN.md 10 节。
 
 **13. `display:none` 的元素，`getComputedStyle` 照样返回值。**
 `nontext-contrast.mjs` 第一版把 `.nav-toggle`（只在 ≤860px 渲染）在 1280px 下也
