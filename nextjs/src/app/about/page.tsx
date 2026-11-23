@@ -8,7 +8,8 @@ import { site, timeline } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: '关于',
-  description: '关于我：做 AI Agent / RAG / MCP 的工程实现与安全边界。这里写了我在做什么、怎么联系我。',
+  description:
+    '我是 Canyon，也可以叫我阿康，做 AI Agent / RAG / MCP 的工程实现。这里放我的项目、文章和联系方式，仅作分享，不做指导。',
   alternates: { canonical: '/about' },
 };
 
@@ -31,19 +32,44 @@ export default function AboutPage() {
               <span className="hl-sage">勤动手</span>，多记录。
             </h1>
             <p className="lede">
-              我是 {site.name}，{site.job}。最近在做 AI Agent / RAG / MCP 的工程实现。
+              我是 {site.name}，也可以叫我阿康，{site.job}。最近在做 AI Agent / RAG / MCP 的工程实现，
+              这个站主要记录我的一些项目和思考，仅作分享，不做指导。如果你碰巧路过，希望它能满足你的好奇心。
             </p>
+
+            {/* 我在意的事 —— 原满宽引用带降级为行内引用（.pull），只此一处 */}
+            <blockquote className="pull mt-6" style={{ borderColor: 'var(--wood-deep)' }}>
+              「粗糙的开始最重要。」
+            </blockquote>
+
+            <ul className="mt-6" style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
+              <li className="flex wrap-gap flex-center">
+                <Link className="link-arrow" href="/works">
+                  看我做的东西
+                  <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                </Link>
+                <span className="body-sm" style={{ color: 'var(--ink-soft)' }}>
+                  每个项目都写了为什么做、怎么取舍、结果如何
+                </span>
+              </li>
+              <li className="flex wrap-gap flex-center">
+                <Link className="link-arrow" href="/posts">
+                  读我在写什么
+                  <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                </Link>
+              </li>
+              <li className="flex wrap-gap flex-center">
+                <Link className="link-arrow" href="#contact">
+                  联系方式
+                  <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                </Link>
+              </li>
+            </ul>
+
             <div className="flex gap-3 wrap-gap mt-7">
               <a className="btn btn-solid" href={`mailto:${site.email}`}>
                 给我写封信
                 <Icon name="arrow-r" size="xs" className="arw" style={{ width: 16, height: 10 }} />
               </a>
-              <Link className="btn" href="/works">
-                看看项目
-              </Link>
-              <Link className="btn btn-ghost" href="/posts">
-                读读文章
-              </Link>
             </div>
           </div>
 
@@ -107,14 +133,6 @@ export default function AboutPage() {
           ]}
         />
       </div>
-
-      {/* 我在意的事 —— 只有一句，用满宽木色插页给它分量 */}
-      <section className="quote-band">
-        <div className="wrap-narrow center reveal">
-          <Icon name="star" size="md" style={{ margin: '0 auto' }} />
-          <blockquote className="pull mt-6 quote-lg">「粗糙的开始最重要。」</blockquote>
-        </div>
-      </section>
 
       {/* 历程 */}
       <section className="section">

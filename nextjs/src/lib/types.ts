@@ -78,6 +78,8 @@ export interface Post {
   updated?: string;
   cover?: string;
   series?: string;
+  /** 精选：true 才会出现在首页文章区；全站一篇都没有时该区整体收起 */
+  featured?: boolean;
   draft: boolean;
   readingMinutes: number;
   html: string;

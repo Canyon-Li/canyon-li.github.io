@@ -4,7 +4,7 @@ import { HeroIntro } from '@/components/HeroIntro';
 import { Subscribe } from '@/components/Subscribe';
 import { WorksFilter } from '@/components/WorksFilter';
 import { PostList, SectionHead, Stats, Tag } from '@/components/ui';
-import { getFeaturedWorks, getAllTags, getPosts, getWorks } from '@/lib/content';
+import { getFeaturedWorks, getFeaturedPosts, getAllTags, getPosts, getWorks } from '@/lib/content';
 import { site, timeline } from '@/lib/site';
 
 export default function HomePage() {
@@ -13,7 +13,7 @@ export default function HomePage() {
   const posts = getPosts();
   // 取实际用得最多的标签，而不是写死一个 —— 写死的那个会随内容变动失效
   const topTag = getAllTags()[0]?.tag;
-  const latest = posts.slice(0, 4);
+  const featuredPosts = getFeaturedPosts(3);
 
   return (
     <>
@@ -144,43 +144,33 @@ export default function HomePage() {
         />
       </div>
 
-      {/* ============ 文章 ============ */}
-      <section className="section" id="posts">
-        <div className="wrap">
-          <SectionHead
-            eyebrow="文章"
-            title="最近写的"
-            more={`全部 ${posts.length} 篇 →`}
-            moreHref="/posts"
-          />
-          <PostList posts={latest} empty="还没有发布文章。" />
-          <div className="flex between wrap-gap mt-6 flex-center">
-            <Link className="link-arrow" href="/posts">
-              按月归档
-              <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
-            </Link>
-            {topTag ? (
-              <Link className="link-arrow" href={`/tags/${encodeURIComponent(topTag)}`}>
-                按标签看
+      {/* ============ 文章：只收 featured 的代表作，一篇都没有就整个收起，不渲染空区块 ============ */}
+      {/* 以后硬核文写完，在 frontmatter 加 featured: true 即恢复该区 */}
+      {featuredPosts.length > 0 ? (
+        <section className="section" id="posts">
+          <div className="wrap">
+            <SectionHead
+              eyebrow="文章"
+              title="最近写的"
+              more={`全部 ${posts.length} 篇 →`}
+              moreHref="/posts"
+            />
+            <PostList posts={featuredPosts} />
+            <div className="flex between wrap-gap mt-6 flex-center">
+              <Link className="link-arrow" href="/posts">
+                按月归档
                 <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
               </Link>
-            ) : null}
+              {topTag ? (
+                <Link className="link-arrow" href={`/tags/${encodeURIComponent(topTag)}`}>
+                  按标签看
+                  <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                </Link>
+              ) : null}
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* ============ 引用（满宽木色插页：在长页面里制造一次章节停顿） ============ */}
-      <section className="quote-band">
-        <div className="wrap-narrow center reveal">
-          <Icon name="star" size="md" style={{ margin: '0 auto' }} />
-          <blockquote className="pull mt-6 quote-lg">
-            「简单不是少，而是<strong style={{ fontWeight: 500 }}>刚刚够</strong>。」
-            <cite className="mt-4" style={{ display: 'block' }}>
-              —— JeRAG 名字的来源（Je = Just Enough）
-            </cite>
-          </blockquote>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* ============ 关于 ============ */}
       <section className="section" id="about">
@@ -192,9 +182,8 @@ export default function HomePage() {
             </span>
             <h2 className="h2 mt-2">关于我</h2>
             <p className="lede">
-              我一直在感受 AI 带来的生活变化，也在不断了解 AI 技术。把这些都写下来，
-              一方面能帮自己巩固知识、锻炼表达；另一方面也想让大家认识我，有机会一起交流。
-              碰到值得分享的东西，我就会放上来。
+              这个站放我做过的 AI Agent 项目和写过的文章。最近在埋头做 Peregrine，
+              一个本地优先的对话式 Agent 工作台。等它长到能说清楚的程度，我会写一篇完整的。
             </p>
             <blockquote className="pull mt-6" style={{ fontSize: 16, color: 'var(--ink-soft)' }}>
               如果你也在做类似的事，欢迎写封信给我，聊聊。

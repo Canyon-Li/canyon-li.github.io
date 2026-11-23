@@ -57,9 +57,19 @@ function makeCodeBlocksFocusable(html: string): string {
   return html.replace(/<pre>/g, '<pre tabindex="0">');
 }
 
+/**
+ * GFM 任务清单的复选框默认是「无标签的表单控件」（axe 的 label 规则判 critical）。
+ * 把 input 和紧随其后的条目文字一起包进 <label>，文字即成为复选框的可读名称。
+ * 只包纯文本段，不贪婪匹配到整条 li：条目若再带行内标签或嵌套列表，
+ * 第一个 </li> 可能属于嵌套项，吃进包裹会产生坏 HTML。
+ */
+function labelTaskListItems(html: string): string {
+  return html.replace(/<li><input([^>]*)>([^<]*)/g, '<li><label><input$1>$2</label>');
+}
+
 function renderMarkdown(md: string): { html: string; toc: TocItem[] } {
   const raw = marked.parse(md, { async: false }) as string;
-  return addHeadingIds(makeCodeBlocksFocusable(raw));
+  return addHeadingIds(labelTaskListItems(makeCodeBlocksFocusable(raw)));
 }
 
 /** 中文按 350 字/分钟、英文按 220 词/分钟估算 */
@@ -212,6 +222,7 @@ export function getPosts(options: { includeDrafts?: boolean } = {}): Post[] {
           updated: data.updated ? asDate(data.updated) : undefined,
           cover: data.cover ? String(data.cover) : undefined,
           series: data.series ? String(data.series) : undefined,
+          featured: Boolean(data.featured ?? false),
           draft: Boolean(data.draft ?? false),
           readingMinutes: readingMinutes(content),
           html,
@@ -226,6 +237,16 @@ export function getPosts(options: { includeDrafts?: boolean } = {}): Post[] {
 
 export function getPost(slug: string, options: { includeDrafts?: boolean } = {}): Post | undefined {
   return getPosts(options).find((post) => post.slug === slug);
+}
+
+/**
+ * 首页文章区只收 featured 的文章。与 getFeaturedWorks 不同，这里**不做兜底**：
+ * 一篇都没有就返回空数组，让首页把整个区块收起（page.tsx）。
+ */
+export function getFeaturedPosts(limit = 3): Post[] {
+  return getPosts()
+    .filter((post) => post.featured)
+    .slice(0, limit);
 }
 
 export function getPostNeighbors(slug: string): { prev?: Post; next?: Post } {

@@ -123,8 +123,8 @@ export function HeroIntro({ worksCount, postsCount }: { worksCount: number; post
       {block(
         1,
         <p className="lede">
-          可以叫我 {site.name}，也可以叫我阿康。这个网站主要记录我的一些项目和思考，仅作分享，不做指导。
-          如果你碰巧路过，希望它能满足你的好奇心。
+          每个项目的页面里都写了为什么做、怎么取舍、结果如何，代码也都在 GitHub 上。
+          文章写得慢，都是动手之后才落笔。
         </p>,
       )}
 
@@ -135,7 +135,7 @@ export function HeroIntro({ worksCount, postsCount }: { worksCount: number; post
             看看作品
             <Icon name="arrow-r" size="xs" className="arw" style={{ width: 16, height: 10 }} />
           </Link>
-          <Link className="btn" href="#posts">
+          <Link className="btn" href="/posts">
             读读文章
           </Link>
           <Link className="btn btn-ghost" href="/about">
