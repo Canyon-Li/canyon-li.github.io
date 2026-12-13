@@ -53,43 +53,51 @@ export function HeroIntro({ worksCount, postsCount }: { worksCount: number; post
     return () => window.clearTimeout(timer);
   }, [reduced]);
 
-  // 时刻表（秒）：词间隔 --dur-stagger，标题完成后按 --dur-follow 梯次跟进
-  const wordDur = tokenSeconds('--dur-word', 0.42);
+  // 时刻表（秒）：词间隔 --dur-stagger，标题完成后按 --dur-follow 梯次跟进。
+  // 逐字用带回弹的 --ease-spring（大胆视觉系的「弹」），其余元素走 --ease-out-soft 的丝滑出场
+  const wordDur = tokenSeconds('--dur-word', 0.48);
   const stagger = tokenSeconds('--dur-stagger', 0.04);
   const follow = tokenSeconds('--dur-follow', 0.08);
-  const shiftWord = tokenNumber('--shift-word', 20);
-  const ease = tokenEase('--ease');
+  const shiftWord = tokenNumber('--shift-word', 26);
+  const spring = tokenEase('--ease-spring');
+  const soft = tokenEase('--ease-out-soft');
 
   const flatWords = TITLE_LINES.flat().filter((word) => word.trim().length > 0);
   const wordsEnd = (flatWords.length - 1) * stagger + wordDur;
   /** 标题完成后第 k 个元素的延迟 */
   const followDelay = (k: number) => (reduced ? 0 : wordsEnd + k * follow);
 
-  /** 单词 / 块的公共动画参数：go 翻转前停在初始位，翻转后按延迟表依次入场 */
-  const entrance = (delay: number) => ({
-    initial: reduced ? false : { opacity: 0, y: shiftWord },
-    animate: go || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: shiftWord },
-    transition: { delay: go || reduced ? delay : 0, duration: reduced ? 0 : wordDur, ease },
-  });
+  /** 标题里的一个字：spring 上浮；空格原样输出保持换行行为 */
+  const char = (text: string, delay: number) => (
+    <motion.span
+      className="fx-in"
+      initial={reduced ? false : { opacity: 0, y: shiftWord }}
+      animate={go || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: shiftWord }}
+      transition={{ delay: go || reduced ? delay : 0, duration: reduced ? 0 : wordDur, ease: spring }}
+    >
+      {text}
+    </motion.span>
+  );
 
-  let wordIndex = -1;
-
-  /** 标题里的一个词；空格原样输出保持换行行为 */
-  const word = (text: string) => {
-    if (!text.trim()) return text;
-    wordIndex += 1;
-    return (
-      <motion.span className="fx-in" {...entrance(wordIndex * stagger)}>
-        {text}
-      </motion.span>
-    );
-  };
-
+  /** 标题后的块（lede / 按钮 / meta）：expo 型软出场 */
   const block = (k: number, children: ReactNode, className = '') => (
-    <motion.div className={`fx-in${className ? ` ${className}` : ''}`} {...entrance(followDelay(k))}>
+    <motion.div
+      className={`fx-in${className ? ` ${className}` : ''}`}
+      initial={reduced ? false : { opacity: 0, y: shiftWord * 0.6 }}
+      animate={go || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: shiftWord * 0.6 }}
+      transition={{ delay: go || reduced ? followDelay(k) : 0, duration: reduced ? 0 : wordDur, ease: soft }}
+    >
       {children}
     </motion.div>
   );
+
+  let wordIndex = -1;
+  /** 包一层 wordIndex 推进的逐字入口 */
+  const word = (text: string) => {
+    if (!text.trim()) return text;
+    wordIndex += 1;
+    return char(text, wordIndex * stagger);
+  };
 
   return (
     <>
@@ -104,13 +112,13 @@ export function HeroIntro({ worksCount, postsCount }: { worksCount: number; post
         {site.location ? ` · 现居${site.location.split(' · ')[0]}` : ''}
       </motion.span>
 
-      <h1 className="display mt-5">
+      <h1 className="display display-hero mt-5">
         {TITLE_LINES.map((line, li) => (
           <Fragment key={li}>
             {li > 0 ? <br /> : null}
             {li === 1 ? word(line[0]) : null}
             {li === 1 ? (
-              <span className="hl">
+              <span className="hl-grad">
                 {line.slice(HL_RANGE[0], HL_RANGE[1] + 1).map((text) => word(text))}
               </span>
             ) : null}

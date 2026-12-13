@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@/components/Icon';
-import { clamp, prefersReducedMotion, tokenNumber, tokenSeconds } from '@/lib/anim';
+import { clamp, hasFinePointer, prefersReducedMotion, tokenNumber, tokenSeconds } from '@/lib/anim';
 
 /**
  * 客户端效果：
@@ -11,12 +11,14 @@ import { clamp, prefersReducedMotion, tokenNumber, tokenSeconds } from '@/lib/an
  * 2. 回到顶部按钮（滚过一屏才出现）
  * 3. 滚动驱动的装饰：视差（[data-parallax]）+ 时间线生长（.timeline），单监听 + rAF（建议六）
  * 4. 公告条跑马灯开关（彩蛋三：窄屏且文字溢出才挂 .is-marquee）
+ * 5. 指针辉光（余烬光斑跟随指针，rAF + 短线性插值；触摸 / reduced-motion 不挂载）
  * 以及 CountUp 统计数字组件（建议五）。
  * JS 驱动的部分全部自带 prefers-reduced-motion 检查（统一规范 2）。
  */
 export function ClientFx() {
   const pathname = usePathname();
   const [showTop, setShowTop] = useState(false);
+  const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const nodes = () => Array.from(document.querySelectorAll<HTMLElement>('.reveal:not(.in)'));
@@ -162,15 +164,66 @@ export function ClientFx() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // ---------- 指针辉光（余烬主题层） ----------
+  // 光斑 fixed 垫在内容之上（低透明度、pointer-events:none），跟随指针做短线性插值
+  // （--dur-glow 越短跟得越紧）。首动之前 opacity 0，避免页面加载时光斑停在左上角。
+  useEffect(() => {
+    const el = glowRef.current;
+    if (!el || prefersReducedMotion() || !hasFinePointer()) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let x = 0;
+    let y = 0;
+    let shown = false;
+    let raf = 0;
+    // 插值系数由 --dur-glow 折算：90ms ≈ 每帧(16.7ms)追回约 17%
+    const factor = clamp(1 - tokenNumber('--dur-glow', 90) / 550, 0.06, 0.4);
+
+    const tick = () => {
+      x += (targetX - x) * factor;
+      y += (targetY - y) * factor;
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      if (Math.abs(targetX - x) > 0.5 || Math.abs(targetY - y) > 0.5) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const onMove = (event: PointerEvent) => {
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!shown) {
+        shown = true;
+        x = targetX;
+        y = targetY;
+        el.style.opacity = '';
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    el.style.opacity = '0';
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <button
-      className={`to-top${showTop ? ' show' : ''}`}
-      type="button"
-      aria-label="回到顶部"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-    >
-      <Icon name="up" size="xs" />
-    </button>
+    <>
+      {/* 指针辉光：纯装饰（aria-hidden 由 CSS 层的 pointer-events:none + 空内容保证不可交互） */}
+      <div ref={glowRef} className="cursor-glow" aria-hidden="true" />
+      <button
+        className={`to-top${showTop ? ' show' : ''}`}
+        type="button"
+        aria-label="回到顶部"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      >
+        <Icon name="up" size="xs" />
+      </button>
+    </>
   );
 }
 
