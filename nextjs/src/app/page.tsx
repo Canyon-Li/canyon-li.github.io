@@ -169,7 +169,7 @@ export default async function HomePage() {
             </blockquote>
 
             <div className="flex-center gap-5 wrap-gap mt-7">
-              <a className="btn btn-wood" href={`mailto:${site.email}`}>
+              <a className="btn btn-solid" href={`mailto:${site.email}`}>
                 给我写封信
               </a>
               <Link className="link-arrow" href="/about">

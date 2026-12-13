@@ -24,7 +24,7 @@ export default function NotFound() {
           回到首页
           <Icon name="arrow-r" size="xs" className="arw" style={{ width: 16, height: 10 }} />
         </Link>
-        <Link className="btn" href="/works">
+        <Link className="btn btn-ghost" href="/works">
           看项目
         </Link>
         <Link className="btn btn-ghost" href="/posts">

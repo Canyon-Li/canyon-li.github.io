@@ -220,6 +220,7 @@
   --dur-count:800ms;         /* 统计数字滚动 */
   --parallax-max:24px;       /* 视差位移上限 */
   --dur-marquee:9s;          /* 公告条跑马灯单份循环时长 */
+  --dur-sheen:600ms;         /* 主按钮悬停扫光单程 */
   --readbar-h:2px;           /* 阅读进度条高度 */
   --dur-shimmer:3.6s;        /* 渐变文字流光循环 */
   --dur-aurora:26s;          /* Hero 极光辉光漂移循环 */

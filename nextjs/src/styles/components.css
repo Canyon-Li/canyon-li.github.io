@@ -254,14 +254,10 @@ header.site{
   content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:34%;
   background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);
   transform:skewX(-18deg) translateX(-60px);
-  transition:transform var(--dur-enter) var(--ease);
+  transition:transform var(--dur-sheen) var(--ease);
   pointer-events:none;
 }
 .btn-solid:hover::after{transform:skewX(-18deg) translateX(360px);}
-.btn-wood{background:var(--wood);color:var(--on-accent);border-color:var(--wood);}
-.btn-wood:hover{background:var(--wood-deep);border-color:var(--wood-deep);color:var(--on-accent);}
-.btn-sage{background:var(--sage-tint);color:var(--sage-text);border-color:transparent;}
-.btn-sage:hover{background:var(--sage);color:var(--on-accent);border-color:transparent;}
 .btn-ghost{border-color:transparent;color:var(--ink-soft);padding:10px 14px;}
 .btn-ghost:hover{background:var(--bg-alt);border-color:transparent;}
 .btn-sm{padding:7px 14px;font-size:var(--fs-sm);}
