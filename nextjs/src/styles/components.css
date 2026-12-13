@@ -641,7 +641,7 @@ footer.site{
 .sticky-side{position:sticky;top:104px;}
 
 /* ---------- 16 工具类与响应式 ---------- */
-.mt-2{margin-top:var(--sp-2);} .mt-4{margin-top:var(--sp-4);} .mt-5{margin-top:var(--sp-5);}
+.mt-2{margin-top:var(--sp-2);} .mt-3{margin-top:var(--sp-3);} .mt-4{margin-top:var(--sp-4);} .mt-5{margin-top:var(--sp-5);}
 .mt-6{margin-top:var(--sp-6);} .mt-7{margin-top:var(--sp-7);} .mt-8{margin-top:var(--sp-8);}
 .center{text-align:center;}
 .rel{position:relative;}
