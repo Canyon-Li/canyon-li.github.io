@@ -1,19 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { DrinkBuddy } from '@/components/DrinkBuddy';
 import { Icon } from '@/components/Icon';
 import { ReadingProgress } from '@/components/ReadingProgress';
 import { Toc } from '@/components/Toc';
 import { Breadcrumb, Callout, PostList, PostNav, Prose, SectionHead, Tag } from '@/components/ui';
 import { formatDate, getPost, getPostNeighbors, getPosts, getPostsByTag } from '@/lib/content';
 
-export function generateStaticParams() {
-  return getPosts().map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  return (await getPosts()).map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) return { title: '文章未找到' };
 
   return {
@@ -34,13 +35,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function PostDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) notFound();
 
-  const { prev, next } = getPostNeighbors(post.slug);
+  const { prev, next } = await getPostNeighbors(post.slug);
   const primaryTag = post.tags[0];
   const related = primaryTag
-    ? getPostsByTag(primaryTag)
+    ? (await getPostsByTag(primaryTag))
         .filter((item) => item.slug !== post.slug)
         .slice(0, 3)
     : [];
@@ -49,6 +50,9 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
     <>
       {/* 彩蛋二：顶部阅读进度条（fixed 细线，不占布局，reduced-motion 下不启用） */}
       <ReadingProgress />
+
+      {/* 彩蛋四：喝水小人 —— 水位随阅读进度下降，读到底触发「喝完」小彩蛋 */}
+      <DrinkBuddy />
 
       {/* 一页纸居中 + 目录住右留白：外壳 .post-shell 三列，正文在 2 列（680 居中），
           目录 sticky 在 3 列留白里；≤1100px 视口目录收起、纸保持居中；纸外区块仍走 .wrap 1080px */}
