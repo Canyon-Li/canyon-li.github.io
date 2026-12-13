@@ -13,14 +13,14 @@ function decodeParam(value: string): string {
   }
 }
 
-export function generateStaticParams() {
-  return getAllTags().map(({ tag }) => ({ tag }));
+export async function generateStaticParams() {
+  return (await getAllTags()).map(({ tag }) => ({ tag }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ tag: string }> }): Promise<Metadata> {
   const { tag } = await params;
   const name = decodeParam(tag);
-  const count = getPostsByTag(name).length;
+  const count = (await getPostsByTag(name)).length;
 
   return {
     title: `标签：${name}`,
@@ -32,11 +32,11 @@ export async function generateMetadata({ params }: { params: Promise<{ tag: stri
 export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
   const { tag } = await params;
   const name = decodeParam(tag);
-  const posts = getPostsByTag(name);
+  const posts = await getPostsByTag(name);
 
   if (!posts.length) notFound();
 
-  const others = getAllTags().filter((item) => item.tag !== name);
+  const others = (await getAllTags()).filter((item) => item.tag !== name);
 
   return (
     <>

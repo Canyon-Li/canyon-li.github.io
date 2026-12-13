@@ -23,8 +23,8 @@ function plainText(html: string): string {
     .trim();
 }
 
-export function GET() {
-  const works: SearchItem[] = getWorks().map((work) => ({
+export async function GET() {
+  const works: SearchItem[] = (await getWorks()).map((work) => ({
     type: 'work',
     title: work.title,
     summary: work.tagline,
@@ -34,7 +34,7 @@ export function GET() {
     text: plainText(work.html),
   }));
 
-  const posts: SearchItem[] = getPosts().map((post) => ({
+  const posts: SearchItem[] = (await getPosts()).map((post) => ({
     type: 'post',
     title: post.title,
     summary: post.summary,

@@ -47,9 +47,9 @@ const doing: Doing[] = [
   },
 ];
 
-export default function NowPage() {
-  const works = getWorks();
-  const posts = getPosts();
+export default async function NowPage() {
+  const works = await getWorks();
+  const posts = await getPosts();
 
   return (
     <>

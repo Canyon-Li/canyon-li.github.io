@@ -11,10 +11,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/archive' },
 };
 
-export default function ArchivePage() {
-  const years = getPostsByYear();
-  const posts = getPosts();
-  const tags = getAllTags();
+export default async function ArchivePage() {
+  const years = await getPostsByYear();
+  const posts = await getPosts();
+  const tags = await getAllTags();
 
   return (
     <>

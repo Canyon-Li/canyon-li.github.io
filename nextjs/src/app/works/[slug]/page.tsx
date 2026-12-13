@@ -18,13 +18,13 @@ import {
 } from '@/components/ui';
 import { getPostsBySlugs, getWork, getWorkNeighbors, getWorks } from '@/lib/content';
 
-export function generateStaticParams() {
-  return getWorks().map((work) => ({ slug: work.slug }));
+export async function generateStaticParams() {
+  return (await getWorks()).map((work) => ({ slug: work.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const work = getWork(slug);
+  const work = await getWork(slug);
   if (!work) return { title: '项目未找到' };
 
   return {
@@ -73,11 +73,11 @@ function MockApp({ category }: { category: 'web' | 'tool' }) {
 
 export default async function WorkDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const work = getWork(slug);
+  const work = await getWork(slug);
   if (!work) notFound();
 
-  const { prev, next } = getWorkNeighbors(work.slug);
-  const related = getPostsBySlugs(work.relatedPosts);
+  const { prev, next } = await getWorkNeighbors(work.slug);
+  const related = await getPostsBySlugs(work.relatedPosts);
 
   const metaItems: { label: string; value: ReactNode }[] = [
     { label: '角色', value: work.role },

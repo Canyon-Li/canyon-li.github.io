@@ -5,7 +5,7 @@ import { site } from '@/lib/site';
 /** 静态导出下元数据路由必须显式声明为静态 */
 export const dynamic = 'force-static';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const absolute = (path: string) => new URL(path, site.url).toString();
 
   const pages: MetadataRoute.Sitemap = [
@@ -17,20 +17,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absolute('/about'), changeFrequency: 'yearly', priority: 0.5 },
   ];
 
-  const works: MetadataRoute.Sitemap = getWorks().map((work) => ({
+  const works: MetadataRoute.Sitemap = (await getWorks()).map((work) => ({
     url: absolute(`/works/${work.slug}`),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
 
-  const posts: MetadataRoute.Sitemap = getPosts().map((post) => ({
+  const posts: MetadataRoute.Sitemap = (await getPosts()).map((post) => ({
     url: absolute(`/posts/${post.slug}`),
     lastModified: post.updated ?? post.date,
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
 
-  const tags: MetadataRoute.Sitemap = getAllTags().map(({ tag }) => ({
+  const tags: MetadataRoute.Sitemap = (await getAllTags()).map(({ tag }) => ({
     url: absolute(`/tags/${encodeURIComponent(tag)}`),
     changeFrequency: 'monthly' as const,
     priority: 0.4,

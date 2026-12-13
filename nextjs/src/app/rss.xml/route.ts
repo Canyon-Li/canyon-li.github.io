@@ -39,8 +39,8 @@ function toRfc822(date: string): string {
   );
 }
 
-export function GET() {
-  const posts = getPosts().slice(0, 30);
+export async function GET() {
+  const posts = (await getPosts()).slice(0, 30);
   const buildDate = toRfc822(posts[0]?.date ?? new Date().toISOString().slice(0, 10));
 
   const items = posts

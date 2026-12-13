@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
+import { createHighlighter, type Highlighter } from 'shiki';
+import { createCssVariablesTheme } from 'shiki/core';
 import { COVER_FAMILIES, type Metric, type Post, type TocItem, type Work, type WorkCategory, type WorkStatus } from './types';
 
 /**
@@ -13,6 +15,50 @@ export { formatDate } from './types';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 const marked = new Marked({ gfm: true });
+
+/* ---------- 代码高亮（构建时 · 自建 CSS 变量主题） ----------
+   shiki v4 不再内置 css-variables 主题，这里用官方 createCssVariablesTheme 现造一个：
+   输出里不写死色值，token 颜色全部落到 --shiki-* 变量上（fg/bg 同样），
+   双主题只是 tokens.css 里两套变量值，代码块自动跟随主题。
+   createHighlighter 是异步的，所以在渲染前先 ensure；加载失败（理论上的构建环境
+   问题）整体降级为纯文本代码块，不阻塞出站。 */
+
+const CODE_THEME_NAME = 'ember-vars';
+const CODE_THEME = createCssVariablesTheme({
+  name: CODE_THEME_NAME,
+  variablePrefix: '--shiki-',
+  fontStyle: true,
+});
+
+const HIGHLIGHT_LANGS = [
+  'typescript', 'tsx', 'javascript', 'jsx', 'json', 'bash', 'python',
+  'css', 'html', 'markdown', 'yaml', 'toml', 'sql', 'diff',
+] as const;
+
+/** 常见别名归并到已加载语言；空串 = 无语言，直接走纯文本 */
+const LANG_ALIASES: Record<string, string> = {
+  ts: 'typescript', js: 'javascript', mjs: 'javascript', cjs: 'javascript',
+  sh: 'bash', shell: 'bash', zsh: 'bash', py: 'python',
+  md: 'markdown', yml: 'yaml', html: 'html', xml: 'html',
+  text: '', txt: '', plaintext: '', '': '',
+};
+
+let highlighterPromise: Promise<Highlighter | null> | null = null;
+
+function ensureHighlighter(): Promise<Highlighter | null> {
+  highlighterPromise ??= createHighlighter({
+    themes: [CODE_THEME],
+    langs: [...HIGHLIGHT_LANGS],
+  }).catch((error: unknown) => {
+    console.warn('[content] shiki 初始化失败，代码块降级为纯文本：', error);
+    return null;
+  });
+  return highlighterPromise;
+}
+
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
 
 /* ---------- Markdown 渲染 ---------- */
 
@@ -28,6 +74,17 @@ function slugify(input: string): string {
   return slug || 'section';
 }
 
+/** 目录文字要过 React 文本节点：marked 会把 `<` 转义成 `&lt;`，
+    不解码的话目录里会原样出现「&lt;pre&gt;」。只解这五个足够覆盖标题里出现的字符 */
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+}
+
 /** 给 h2/h3/h4 补 id，并同时产出目录（id 与目录必然一致） */
 function addHeadingIds(html: string): { html: string; toc: TocItem[] } {
   const toc: TocItem[] = [];
@@ -35,7 +92,7 @@ function addHeadingIds(html: string): { html: string; toc: TocItem[] } {
 
   const html2 = html.replace(/<h([234])>([\s\S]*?)<\/h\1>/g, (_match, depthRaw: string, inner: string) => {
     const depth = Number(depthRaw);
-    const text = inner.replace(/<[^>]+>/g, '').trim();
+    const text = decodeEntities(inner.replace(/<[^>]+>/g, '')).trim();
     let id = slugify(text);
     const count = seen.get(id) ?? 0;
     seen.set(id, count + 1);
@@ -50,11 +107,12 @@ function addHeadingIds(html: string): { html: string; toc: TocItem[] } {
 /**
  * 代码块在窄屏下会横向滚动。可滚动区域必须能用键盘到达（WCAG 2.1.1），
  * 否则键盘用户看不到被裁掉的那半截代码。给每个 <pre> 补 tabindex。
+ * shiki 输出的 <pre class="shiki …"> 带属性，统一按「还没有 tabindex 的 <pre>」匹配。
  * 不做「只给真的溢出加」的优化：同一个代码块在桌面不溢出、在手机上溢出，
  * 而这是构建期产物，判断不了运行时宽度。
  */
 function makeCodeBlocksFocusable(html: string): string {
-  return html.replace(/<pre>/g, '<pre tabindex="0">');
+  return html.replace(/<pre((?![^>]*tabindex)[^>]*)>/g, '<pre$1 tabindex="0">');
 }
 
 /**
@@ -67,8 +125,35 @@ function labelTaskListItems(html: string): string {
   return html.replace(/<li><input([^>]*)>([^<]*)/g, '<li><label><input$1>$2</label>');
 }
 
-function renderMarkdown(md: string): { html: string; toc: TocItem[] } {
-  const raw = marked.parse(md, { async: false }) as string;
+/**
+ * Markdown → HTML。async 只为等 shiki 就绪（codeToHtml 本身是同步的），
+ * 高亮在 marked 的 code 渲染器里完成；语言未加载或加载失败时降级为纯文本 <pre>。
+ */
+async function renderMarkdown(md: string): Promise<{ html: string; toc: TocItem[] }> {
+  const highlighter = await ensureHighlighter();
+
+  const renderer = new Marked({
+    gfm: true,
+    renderer: {
+      code({ text, lang }): string {
+        const label = (lang ?? '').trim().split(/\s+/)[0];
+        const resolved = LANG_ALIASES[label] ?? label;
+        if (!highlighter || !resolved) {
+          return `<pre tabindex="0"><code class="language-${label || 'plaintext'}">${escapeHtml(text)}</code></pre>`;
+        }
+        try {
+          // shiki 输出自带 class="shiki …" 与配色内联样式；tabindex 在这里一并补上
+          return highlighter
+            .codeToHtml(text, { lang: resolved, theme: CODE_THEME_NAME })
+            .replace(/^<pre/, '<pre tabindex="0"');
+        } catch {
+          return `<pre tabindex="0"><code class="language-${label}">${escapeHtml(text)}</code></pre>`;
+        }
+      },
+    },
+  });
+
+  const raw = renderer.parse(md, { async: false }) as string;
   return addHeadingIds(labelTaskListItems(makeCodeBlocksFocusable(raw)));
 }
 
@@ -138,13 +223,13 @@ function periodKey(work: Work): string {
 
 let worksCache: Work[] | null = null;
 
-export function getWorks(): Work[] {
+export async function getWorks(): Promise<Work[]> {
   if (worksCache) return worksCache;
 
-  worksCache = listFiles('works')
-    .map((file) => {
+  const entries = await Promise.all(
+    listFiles('works').map(async (file) => {
       const { data, content } = readEntry('works', file);
-      const { html, toc } = renderMarkdown(content);
+      const { html, toc } = await renderMarkdown(content);
       return {
         slug: String(data.slug ?? file.replace(/\.md$/, '')),
         title: String(data.title ?? ''),
@@ -168,7 +253,10 @@ export function getWorks(): Work[] {
         html,
         toc,
       } satisfies Work;
-    })
+    }),
+  );
+
+  worksCache = entries
     // 排序：年份新的在前；同年按 `period` 的起止年月倒序（新项目在前）；
     // 都相同才回落到标题。`period` 是自由文本（`2026.10 – 至今`），
     // 所以只取开头的 `YYYY.MM` 来比，避免「– 至今」这类后缀把顺序带偏。
@@ -187,17 +275,18 @@ export function getWorks(): Work[] {
   return worksCache;
 }
 
-export function getWork(slug: string): Work | undefined {
-  return getWorks().find((work) => work.slug === slug);
+export async function getWork(slug: string): Promise<Work | undefined> {
+  return (await getWorks()).find((work) => work.slug === slug);
 }
 
-export function getFeaturedWorks(limit = 3): Work[] {
-  const featured = getWorks().filter((work) => work.featured);
-  return (featured.length ? featured : getWorks()).slice(0, limit);
+export async function getFeaturedWorks(limit = 3): Promise<Work[]> {
+  const works = await getWorks();
+  const featured = works.filter((work) => work.featured);
+  return (featured.length ? featured : works).slice(0, limit);
 }
 
-export function getWorkNeighbors(slug: string): { prev?: Work; next?: Work } {
-  const list = getWorks();
+export async function getWorkNeighbors(slug: string): Promise<{ prev?: Work; next?: Work }> {
+  const list = await getWorks();
   const index = list.findIndex((work) => work.slug === slug);
   if (index < 0) return {};
   return { prev: list[index - 1], next: list[index + 1] };
@@ -207,12 +296,12 @@ export function getWorkNeighbors(slug: string): { prev?: Work; next?: Work } {
 
 let postsCache: Post[] | null = null;
 
-export function getPosts(options: { includeDrafts?: boolean } = {}): Post[] {
+export async function getPosts(options: { includeDrafts?: boolean } = {}): Promise<Post[]> {
   if (!postsCache) {
-    postsCache = listFiles('posts')
-      .map((file) => {
+    const entries = await Promise.all(
+      listFiles('posts').map(async (file) => {
         const { data, content } = readEntry('posts', file);
-        const { html, toc } = renderMarkdown(content);
+        const { html, toc } = await renderMarkdown(content);
         return {
           slug: String(data.slug ?? file.replace(/\.md$/, '')),
           title: String(data.title ?? ''),
@@ -228,42 +317,39 @@ export function getPosts(options: { includeDrafts?: boolean } = {}): Post[] {
           html,
           toc,
         } satisfies Post;
-      })
-      .sort((a, b) => (a.date < b.date ? 1 : -1));
+      }),
+    );
+
+    postsCache = entries.sort((a, b) => (a.date < b.date ? 1 : -1));
   }
 
   return options.includeDrafts ? postsCache : postsCache.filter((post) => !post.draft);
 }
 
-export function getPost(slug: string, options: { includeDrafts?: boolean } = {}): Post | undefined {
-  return getPosts(options).find((post) => post.slug === slug);
+export async function getPost(slug: string, options: { includeDrafts?: boolean } = {}): Promise<Post | undefined> {
+  return (await getPosts(options)).find((post) => post.slug === slug);
 }
 
-/**
- * 首页文章区只收 featured 的文章。与 getFeaturedWorks 不同，这里**不做兜底**：
- * 一篇都没有就返回空数组，让首页把整个区块收起（page.tsx）。
- */
-export function getFeaturedPosts(limit = 3): Post[] {
-  return getPosts()
-    .filter((post) => post.featured)
-    .slice(0, limit);
+/** 首页文章区：现在直接取最新 N 篇（原「只收 featured、没有就整个收起」的逻辑已废） */
+export async function getLatestPosts(limit = 3): Promise<Post[]> {
+  return (await getPosts()).slice(0, limit);
 }
 
-export function getPostNeighbors(slug: string): { prev?: Post; next?: Post } {
-  const list = getPosts();
+export async function getPostNeighbors(slug: string): Promise<{ prev?: Post; next?: Post }> {
+  const list = await getPosts();
   const index = list.findIndex((post) => post.slug === slug);
   if (index < 0) return {};
   return { prev: list[index - 1], next: list[index + 1] };
 }
 
-export function getPostsByTag(tag: string): Post[] {
-  return getPosts().filter((post) => post.tags.includes(tag));
+export async function getPostsByTag(tag: string): Promise<Post[]> {
+  return (await getPosts()).filter((post) => post.tags.includes(tag));
 }
 
 /** 归档页用：按年份分组，新的在前 */
-export function getPostsByYear(): { year: string; posts: Post[] }[] {
+export async function getPostsByYear(): Promise<{ year: string; posts: Post[] }[]> {
   const groups = new Map<string, Post[]>();
-  for (const post of getPosts()) {
+  for (const post of await getPosts()) {
     const year = post.date.slice(0, 4) || '未知';
     const list = groups.get(year);
     if (list) list.push(post);
@@ -274,14 +360,14 @@ export function getPostsByYear(): { year: string; posts: Post[] }[] {
     .sort((a, b) => b.year.localeCompare(a.year));
 }
 
-export function getPostsBySlugs(slugs: string[]): Post[] {
-  const list = getPosts();
+export async function getPostsBySlugs(slugs: string[]): Promise<Post[]> {
+  const list = await getPosts();
   return slugs.map((slug) => list.find((post) => post.slug === slug)).filter((post): post is Post => Boolean(post));
 }
 
-export function getAllTags(): { tag: string; count: number }[] {
+export async function getAllTags(): Promise<{ tag: string; count: number }[]> {
   const counter = new Map<string, number>();
-  for (const post of getPosts()) {
+  for (const post of await getPosts()) {
     for (const tag of post.tags) counter.set(tag, (counter.get(tag) ?? 0) + 1);
   }
   return [...counter.entries()]

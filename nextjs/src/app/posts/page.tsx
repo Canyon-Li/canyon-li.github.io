@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/posts' },
 };
 
-export default function PostsPage() {
-  const posts = getPosts();
-  const tags = getAllTags();
+export default async function PostsPage() {
+  const posts = await getPosts();
+  const tags = await getAllTags();
 
   return (
     <>

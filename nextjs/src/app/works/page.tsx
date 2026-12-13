@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/works' },
 };
 
-export default function WorksPage() {
-  const works = getWorks();
+export default async function WorksPage() {
+  const works = await getWorks();
 
   return (
     <>
