@@ -30,7 +30,7 @@ export default async function WorksPage() {
         </p>
       </div>
 
-      <section className="section-plain" style={{ paddingBottom: 'var(--sp-9)' }}>
+      <section className="section-plain">
         <div className="wrap">
           {/* 卡片本身是 h3，这一层 h2 只在读屏里存在：不加的话页面从 h1 直接跳到 h3。
               视觉上不需要标题——上面已经有 h1 和筛选 chips 了。 */}

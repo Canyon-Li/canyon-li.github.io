@@ -12,13 +12,13 @@
 [hidden]{display:none !important;}
 
 /* ---------- A 通用页头 ---------- */
-.page-head{padding-top:72px;padding-bottom:var(--sp-7);}
+.page-head{padding-top:var(--sp-head);padding-bottom:var(--sp-7);}
 
 /* ---------- B 首页 Hero（超大字 + 余烬辉光） ---------- */
 /* hero-section 只包首页 Hero：aurora 辉光层垫在内容后面（z:0），内容列 z:1。
    overflow 剪掉辉光溢出，避免出现横向滚动条 */
 .hero-section{position:relative;overflow:hidden;}
-.hero{position:relative;z-index:1;padding-top:72px;padding-bottom:64px;align-items:center;}
+.hero{position:relative;z-index:1;padding-top:var(--sp-head);padding-bottom:var(--sp-8);align-items:center;}
 .hero-meta{display:flex;gap:var(--sp-5);flex-wrap:wrap;color:var(--muted);}
 .hero-meta .item{display:flex;align-items:center;gap:var(--sp-2);}
 
@@ -87,7 +87,7 @@
 }
 .now-bar .wrap{
   display:flex;align-items:center;gap:var(--sp-6);
-  padding-top:20px;padding-bottom:20px;flex-wrap:wrap;
+  padding-top:var(--sp-5);padding-bottom:var(--sp-5);flex-wrap:wrap;
 }
 .now-bar .eyebrow{margin:0;}
 .now-bar .text{color:var(--ink-soft);font-size:var(--fs-sm);}
@@ -98,12 +98,6 @@
 /* 引用插页已随引用带降级移除：大字引用回到 .quote-lg（关于页 F 节），行内引用用 blockquote.pull */
 
 /* ---------- D 项目列表与详情 ---------- */
-
-/* 列表形态但不可点击的行（早期实验没有独立详情页） */
-.posts .row{
-  display:grid;grid-template-columns:auto 104px minmax(0,1fr) auto;
-  align-items:center;gap:var(--sp-5);padding:26px 12px;
-}
 
 .works-toolbar{margin-bottom:var(--sp-6);}
 .works-count{margin-top:var(--sp-6);}
@@ -143,7 +137,7 @@
 .info-list{font-size:13.5px;}
 .info-list .row{
   display:flex;justify-content:space-between;gap:var(--sp-4);
-  padding:7px 0;border-bottom:var(--bw-line) solid var(--hair-soft);
+  padding:var(--sp-2) 0;border-bottom:var(--bw-line) solid var(--hair-soft);
 }
 .info-list .row:last-child{border-bottom:0;}
 .info-list dt{color:var(--muted);}
@@ -174,7 +168,7 @@
 }
 .post-main{grid-column:2;}
 .post-toc{grid-column:3;justify-self:start;width:100%;max-width:220px;}
-.post-head{padding-top:56px;padding-bottom:var(--sp-7);}
+.post-head{padding-top:var(--sp-7);padding-bottom:var(--sp-7);}
 .post-body{padding-top:0;padding-bottom:var(--sp-9);}
 
 @media (max-width:1100px){
@@ -184,8 +178,8 @@
 
 /* ---------- F 关于页 ---------- */
 .about-row{
-  display:flex;justify-content:space-between;gap:20px;
-  padding:15px 0;border-bottom:var(--bw-line) solid var(--hair);font-size:14px;
+  display:flex;justify-content:space-between;gap:var(--sp-5);
+  padding:var(--sp-4) 0;border-bottom:var(--bw-line) solid var(--hair);font-size:14px;
 }
 .about-row:last-child{border-bottom:0;}
 .about-row dt{color:var(--muted);}
@@ -254,7 +248,7 @@
 }
 .search-hit:hover,.search-hit[aria-selected="true"]{background:var(--surface);}
 .search-hit .t{display:block;font-size:var(--fs-h4);font-weight:var(--fw-medium);}
-.search-hit .d{display:block;font-size:var(--fs-sm);color:var(--muted);margin-top:5px;line-height:1.7;}
+.search-hit .d{display:block;font-size:var(--fs-sm);color:var(--muted);margin-top:var(--sp-1);line-height:1.7;}
 .search-hit .m{
   display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;
   margin-top:var(--sp-3);font-size:var(--fs-cap);color:var(--muted);
@@ -283,9 +277,6 @@
   .post-head{padding-top:var(--sp-7);}
   .stamp-badge{display:none;}
   .now-bar .more{margin-left:0;}
-  .stats-band{padding-top:var(--sp-7);padding-bottom:var(--sp-7);}
-  .posts .row{grid-template-columns:1fr;gap:var(--sp-2);padding:22px 6px;}
-  .posts .row .idx{display:none;}
 
   /* 搜索面板贴到顶部，少留白；键盘提示在触屏上没有意义 */
   .search-panel{padding:var(--sp-6) var(--gutter-sm) var(--sp-4);}

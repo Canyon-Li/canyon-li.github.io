@@ -114,7 +114,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
 
   return (
     <>
-      <div className="wrap" style={{ paddingTop: 56 }}>
+      <div className="wrap" style={{ paddingTop: 'var(--sp-7)' }}>
         <Breadcrumb
           items={[{ href: '/', label: '首页' }, { href: '/works', label: '项目' }, { label: work.title }]}
         />
