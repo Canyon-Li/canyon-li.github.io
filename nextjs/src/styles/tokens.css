@@ -109,21 +109,36 @@
 
   --fs-display:clamp(30px,20px + 2.6vw,48px);   /* 内页 H1 */
   --fs-display-hero:clamp(40px,22px + 5vw,76px);/* 首页 Hero 超大字 · 大胆视觉系的锚点 */
+  --fs-display-lg:clamp(40px,6vw,64px);         /* 页面身份级大字：开场站名、404 标题 */
+  --fs-big-num:clamp(48px,7vw,76px);            /* 装饰性大数字（规则条、印章数字） */
+  --fs-quote-lg:clamp(20px,2.6vw,27px);         /* 大字引用（衬线轨） */
+  --fs-stat:34px;            /* 数据带统计数字 */
+  --fs-qmark:72px;           /* 引言卡的装饰引号（单字形，光学尺寸） */
   --fs-h2:22px;              /* 区块标题（随大胆化上调一档） */
   --fs-h3:17px;              /* 卡片与列表标题 */
   --fs-h4:14.5px;            /* 小标题 */
   --fs-lg:16px;              /* lede 等强调正文 */
   --fs-body:16px;
   --fs-reading:19px;         /* 长文正文字号（衬线轨） */
+  --fs-ui:14px;              /* 控件与 UI 文字轨：按钮、导航、表格、页脚链接 */
   --fs-sm:13.5px;
   --fs-xs:12.5px;
   --fs-cap:12px;
   --fs-micro:11px;
 
   --lh-tight:1.18;           /* 超大 display 的行高（中文大标题比小标题更紧） */
+  --lh-display:1.26;         /* 内页 H1 的行高（比 hero 稍松半分） */
+  --lh-heading:1.5;          /* 正文里的衬线标题行高（prose h2/h3） */
   --lh-normal:1.75;
   --lh-reading:1.7;          /* 读文行高 */
   --lh-loose:1.9;
+
+  /* 字距：负轨给大字，正轨给全大写小标签。余下的一处 .3em 是装饰散字（.rule-orn），光学特例 */
+  --ls-tight:-.02em;         /* display / h2 / 品牌字 */
+  --ls-num:-.04em;           /* 大数字 */
+  --ls-caps:.04em;           /* 小型大写标签（卡片 meta、表头、目录题） */
+  --ls-caps-wide:.08em;      /* eyebrow 区块眉标 */
+  --ls-caps-micro:.14em;     /* 微型大写批注（图纸角标） */
 
   --fw-regular:400;          /* 正文字重 */
   --fw-medium:500;           /* 次强调 */
