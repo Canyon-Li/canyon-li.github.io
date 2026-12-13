@@ -33,10 +33,11 @@ export default async function HomePage() {
 
           <div className="rel reveal">
             {/* data-parallax：滚动视差速率（建议六），越远的元素系数越小；ClientFx 统一驱动。
-                太阳整枚浮在画框上方（.hero-sun），不再半切半挂在拱角上 */}
+                太阳整枚浮在画框上方（.hero-sun），不再半切半挂在拱角上；
+                枝叶与圆点住进拱顶圆角让出的空腔里——浮在页面底上，不压画框面 */}
             <Icon name="sun" size="lg" className="orn-abs hero-sun" parallax={0.3} />
-            <Icon name="branch" size="md" tone="sage" className="orn-abs" style={{ left: -14, bottom: 64 }} parallax={0.5} />
-            <Icon name="dots" size="sm" tone="ink" className="orn-abs" style={{ left: -4, top: 16 }} parallax={0.8} />
+            <Icon name="branch" size="md" tone="sage" className="orn-abs" style={{ left: -18, top: -14 }} parallax={0.5} />
+            <Icon name="dots" size="sm" tone="ink" className="orn-abs" style={{ left: -6, top: 34 }} parallax={0.8} />
 
             {/* 肖像占位：拱形画框 + 余烬渐变 mesh（换成自己的照片即可，结构见 globals.css .portrait-mesh） */}
             <div className="arch arch-tall rel portrait">
