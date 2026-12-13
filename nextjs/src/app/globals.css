@@ -200,8 +200,8 @@
 
 /* ---------- G 表单与标签 ---------- */
 .form-note{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--sp-3);min-height:1.5em;}
-.tag-cloud{display:flex;flex-wrap:wrap;gap:var(--sp-3);}
-.tag-cloud .tag{font-size:var(--fs-sm);padding:7px 15px;}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:var(--sp-2);}
+.tag-cloud .tag{font-size:var(--fs-sm);padding:var(--sp-2) var(--sp-4);}
 
 /* ---------- H 搜索 ---------- */
 

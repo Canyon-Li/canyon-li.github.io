@@ -47,7 +47,7 @@ export default async function PostsPage() {
           {tags.length ? (
             <div className="tag-cloud reveal">
               {tags.map(({ tag, count }) => (
-                <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`} className="tag" style={{ padding: '7px 15px' }}>
+                <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`} className="tag">
                   {tag}
                   <span className="num" style={{ color: 'var(--muted)' }}>
                     {count}

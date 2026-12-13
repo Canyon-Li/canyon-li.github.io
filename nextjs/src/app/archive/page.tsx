@@ -86,7 +86,6 @@ export default async function ArchivePage() {
                   key={tag}
                   href={`/tags/${encodeURIComponent(tag)}`}
                   className="tag"
-                  style={{ padding: '7px 15px' }}
                 >
                   {tag}
                   <span className="num" style={{ color: 'var(--muted)' }}>
