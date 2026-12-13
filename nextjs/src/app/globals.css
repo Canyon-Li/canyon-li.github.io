@@ -19,6 +19,8 @@
    overflow 剪掉辉光溢出，避免出现横向滚动条 */
 .hero-section{position:relative;overflow:hidden;}
 .hero{position:relative;z-index:1;padding-top:var(--sp-head);padding-bottom:var(--sp-8);align-items:center;}
+/* 太阳整枚浮在画框正上方（hero 顶距 72px 恰好容下它），不再压在拱角上 */
+.hero-sun{right:8px;top:-72px;}
 .hero-meta{display:flex;gap:var(--sp-5);flex-wrap:wrap;color:var(--muted);}
 .hero-meta .item{display:flex;align-items:center;gap:var(--sp-2);}
 
@@ -73,9 +75,10 @@
 }
 [data-theme="dark"] .portrait-glow{opacity:.5;mix-blend-mode:screen;}
 .portrait .p-label{
-  position:absolute;left:22px;top:22px;color:var(--ink);
+  position:absolute;left:22px;bottom:22px;color:var(--ink);
   letter-spacing:var(--ls-caps-micro);font-size:var(--fs-micro);font-family:var(--font-mono);
 }
+/* 批注住左下角：拱顶是 200px 大圆角 + overflow:hidden，放上部会被弧线裁掉 */
 .stamp-badge{
   position:absolute;right:-22px;bottom:-18px;width:116px;height:116px;
   background:var(--bg);border-radius:50%;padding:6px;
@@ -277,6 +280,8 @@
 /* ---------- I 响应式 ---------- */
 @media (max-width:900px){
   .proj-head{grid-template-columns:1fr;gap:var(--sp-6);}
+  /* 网格塌成单列后，-72px 的太阳会叠进上方文字列，与印章一起隐藏 */
+  .hero-sun{display:none;}
 }
 @media (max-width:860px){
   .hero{padding-top:var(--sp-8);padding-bottom:var(--sp-7);}

@@ -32,8 +32,9 @@ export default async function HomePage() {
           </div>
 
           <div className="rel reveal">
-            {/* data-parallax：滚动视差速率（建议六），越远的元素系数越小；ClientFx 统一驱动 */}
-            <Icon name="sun" size="lg" className="orn-abs" style={{ right: -6, top: -26 }} parallax={0.3} />
+            {/* data-parallax：滚动视差速率（建议六），越远的元素系数越小；ClientFx 统一驱动。
+                太阳整枚浮在画框上方（.hero-sun），不再半切半挂在拱角上 */}
+            <Icon name="sun" size="lg" className="orn-abs hero-sun" parallax={0.3} />
             <Icon name="branch" size="md" tone="sage" className="orn-abs" style={{ left: -14, bottom: 64 }} parallax={0.5} />
             <Icon name="dots" size="sm" tone="ink" className="orn-abs" style={{ left: -4, top: 16 }} parallax={0.8} />
 
@@ -47,7 +48,8 @@ export default async function HomePage() {
                 stroke="currentColor"
                 strokeWidth=".5"
               >
-                <path d="M0 6V0h6M94 0h6v6M100 94v6h-6M6 100H0v-6" />
+                {/* 只画下角两枚：拱顶 200px 圆角会把上角标记裁掉（.ticks 说明见 components.css） */}
+                <path d="M100 94v6h-6M6 100H0v-6" />
               </svg>
               <i className="layer portrait-mesh" />
               <i className="layer portrait-glow" />

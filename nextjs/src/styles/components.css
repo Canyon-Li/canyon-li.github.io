@@ -125,7 +125,9 @@ hr{border:0;border-top:var(--bw-line) solid var(--hair);margin:var(--sp-7) 0;}
 .rule-orn span{font-size:var(--fs-cap);letter-spacing:.3em;} /* 装饰散字 · 光学特例，不进 --ls 轨 */
 
 /* 图纸角标 */
-.ticks{position:absolute;inset:-1px;pointer-events:none;color:var(--hair-strong);}
+/* 图纸角标：只画下角两枚（拱顶 200px 圆角会把上角标记裁掉），盒内缩 6px
+   让 L 形标记完整落在 14px 的底角圆弧之内 */
+.ticks{position:absolute;inset:6px;pointer-events:none;color:var(--hair-strong);}
 
 /* 拱形相框 */
 .arch{border-radius:var(--r-full) var(--r-full) var(--r-md) var(--r-md);overflow:hidden;background:var(--surface-2);}
