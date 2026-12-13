@@ -29,7 +29,7 @@ export default async function AboutPage() {
               关于
             </span>
             <h1 className="display mt-5">
-              <span className="hl-sage">勤动手</span>，多记录。
+              <span className="hl-grad">勤动手</span>，多记录。
             </h1>
             <p className="lede">
               我是 {site.name}，也可以叫我阿康，{site.job}。最近在做 AI Agent / RAG / MCP 的工程实现，

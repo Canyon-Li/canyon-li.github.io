@@ -11,8 +11,8 @@ export default function NotFound() {
         <span className="dot" />
         404
       </span>
-      <h1 className="display" style={{ fontSize: 'clamp(34px,6vw,58px)' }}>
-        这一页不存在
+      <h1 className="display mt-5">
+        <span className="hl-grad">这一页不存在</span>
       </h1>
       <p className="lede" style={{ margin: 'var(--sp-5) auto 0' }}>
         可能是链接拼错了，也可能是我把某篇文章删掉了。

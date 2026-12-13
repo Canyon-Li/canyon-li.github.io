@@ -64,8 +64,6 @@ hr{border:0;border-top:var(--bw-line) solid var(--hair);margin:var(--sp-7) 0;}
 .body-sm{font-size:var(--fs-sm);color:var(--muted);line-height:var(--lh-normal);}
 .mono{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:var(--ls-caps);}
 .num{font-variant-numeric:tabular-nums;font-family:var(--font-display);font-weight:var(--fw-medium);}
-.hl{background:linear-gradient(transparent 66%,var(--wood-tint) 66%);padding:0 2px;}
-.hl-sage{background:linear-gradient(transparent 66%,var(--sage-tint) 66%);padding:0 2px;}
 /* 渐变文字（大胆视觉系的点睛）：只给大号 display 用，小字渐变会读不清。
    流光 shimmer 在 §19；不支持 background-clip:text 的环境退回木色文字 */
 .hl-grad{

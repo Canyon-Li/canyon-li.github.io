@@ -48,6 +48,9 @@ export function Icon({ name, size = 'md', tone = 'wood', style, className = '', 
       style={style}
       aria-hidden="true"
       focusable="false"
+      // 宿主描边：o-arch 符号不再自带 stroke，由这里继承给所有装饰图形；
+      // 需要特殊描边（如 404 的渐变拱门）在消费端用 CSS 覆写
+      stroke="currentColor"
       data-parallax={parallax !== undefined ? String(parallax) : undefined}
     >
       <use href={`#o-${name}`} />

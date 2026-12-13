@@ -11,7 +11,7 @@ import { site } from '@/lib/site';
 
 /**
  * 首页 Hero 的入场编排（docs/animation-proposal.md 建议三 · P2）：
- * 大标题按词拆分逐个上浮淡入（中文按字、英文按词，.hl 木色高亮的跨度保持完整），
+ * 大标题按词拆分逐个上浮淡入（中文按字、英文按词，.hl-grad 余烬高亮的跨度保持完整），
  * 标题完成后副标题、按钮、hero-meta 以 --dur-follow 的节奏梯次跟进。
  *
  * 与开场幕布（建议一）的衔接：幕布开始上滑时广播 INTRO_EXIT_EVENT，

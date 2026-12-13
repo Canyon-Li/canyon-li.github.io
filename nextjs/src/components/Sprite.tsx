@@ -5,11 +5,22 @@
 export function Sprite() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+      {/* 余烬渐变（描边用）：色停与 tokens.css 的 --grad-full 一致（页脚顶线同一段），
+          供 .nf-arch 的 404 拱门轮廓经 CSS stroke:url() 引用 */}
+      <defs>
+        <linearGradient id="grad-ember" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#D97706" />
+          <stop offset="0.55" stopColor="#F0593A" />
+          <stop offset="1" stopColor="#DB2777" />
+        </linearGradient>
+      </defs>
       <symbol id="o-sun" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
         <circle cx="24" cy="24" r="8" />
         <path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2" />
       </symbol>
-      <symbol id="o-arch" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
+      {/* arch 不自带 stroke：描边由宿主 <svg stroke="currentColor">（Icon.tsx）继承进来，
+          404 页才能用 .nf-arch 覆写成渐变轮廓 */}
+      <symbol id="o-arch" viewBox="0 0 48 48" fill="none" strokeWidth="1.3" strokeLinecap="round">
         <path d="M8 44V24a16 16 0 0 1 32 0v20" />
         <path d="M17 44V27a7 7 0 0 1 14 0v17" />
         <path d="M4 44h40" />
