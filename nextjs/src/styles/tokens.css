@@ -72,6 +72,8 @@
   --header-bg:rgba(251,248,243,.8);   /* 顶栏玻璃底（配合 backdrop blur） */
   --glass-bg:rgba(255,255,255,.6);    /* 玻璃卡片底 */
   --glass-border:rgba(51,48,44,.12);  /* 玻璃卡片描边 */
+  --blur-chrome:14px;                 /* 顶栏、浮动圆钮等「镶在页面上」的玻璃 */
+  --blur-overlay:24px;                /* 全屏浮层面板的玻璃（搜索等） */
   --glow-ember:0 12px 48px rgba(234,88,12,.16);   /* 主按钮 / 强调元素的外发光 */
   --glow-card:0 16px 48px rgba(234,88,12,.10);    /* 卡片 hover 的余烬辉光 */
 

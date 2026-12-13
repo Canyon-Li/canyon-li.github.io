@@ -66,10 +66,12 @@
     linear-gradient(160deg,var(--wood-tint),var(--bg-alt) 58%,var(--sage-tint));
   opacity:.85;
 }
+/* 肖像辉光：浅色下是不与底色相混的柔光斑，深色才用 screen「发光」——与 .cursor-glow 同一策略 */
 .portrait-glow{
   background:radial-gradient(42% 34% at 68% 20%,var(--ember-b),transparent 70%);
-  opacity:.5;mix-blend-mode:screen;
+  opacity:.35;
 }
+[data-theme="dark"] .portrait-glow{opacity:.5;mix-blend-mode:screen;}
 .portrait .p-label{
   position:absolute;left:22px;top:22px;color:var(--ink);
   letter-spacing:var(--ls-caps-micro);font-size:var(--fs-micro);font-family:var(--font-mono);
@@ -204,12 +206,13 @@
 .nav-search{
   display:flex;align-items:center;gap:8px;
   width:190px;height:34px;padding:0 8px 0 12px;
-  border:var(--bw-line) solid var(--line);background:var(--surface);
-  border-radius:var(--r-sm);color:var(--muted);font-size:var(--fs-sm);
+  border:var(--bw-line) solid var(--glass-border);background:var(--glass-bg);
+  backdrop-filter:blur(var(--blur-chrome));-webkit-backdrop-filter:blur(var(--blur-chrome));
+  border-radius:var(--r-sm);color:var(--muted);font-size:var(--fs-ui);
   cursor:pointer;text-align:left;
   transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease);
 }
-.nav-search:hover{border-color:var(--hair-strong);color:var(--ink);}
+.nav-search:hover{border-color:var(--wood-deep);color:var(--ink);}
 .nav-search .kbd{margin-left:auto;}
 
 @media (max-width:640px){
@@ -222,14 +225,14 @@
   display:flex;justify-content:center;align-items:flex-start;
   padding:12vh var(--gutter) var(--sp-6);
   background:var(--scrim);
-  backdrop-filter:blur(4px);
-  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(var(--blur-chrome));
+  -webkit-backdrop-filter:blur(var(--blur-chrome));
 }
 .search-panel-inner{
   width:100%;max-width:640px;display:flex;flex-direction:column;max-height:76vh;
   background:var(--glass-bg);
-  backdrop-filter:blur(24px) saturate(160%);
-  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  backdrop-filter:blur(var(--blur-overlay)) saturate(160%);
+  -webkit-backdrop-filter:blur(var(--blur-overlay)) saturate(160%);
   border:var(--bw-line) solid var(--glass-border);
   border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden;
 }

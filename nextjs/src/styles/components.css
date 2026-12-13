@@ -172,8 +172,8 @@ hr{border:0;border-top:var(--bw-line) solid var(--hair);margin:var(--sp-7) 0;}
 header.site{
   position:sticky;top:0;z-index:var(--z-header);
   background:var(--header-bg);
-  backdrop-filter:saturate(180%) blur(14px);
-  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(var(--blur-chrome));
+  -webkit-backdrop-filter:saturate(180%) blur(var(--blur-chrome));
   border-bottom:var(--bw-line) solid var(--line);
 }
 .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);height:72px;}
@@ -555,7 +555,7 @@ footer.site{
   position:fixed;right:var(--sp-5);bottom:var(--sp-5);z-index:var(--z-top);
   width:44px;height:44px;border-radius:var(--r-full);
   background:var(--glass-bg);border:var(--bw-line) solid var(--glass-border);color:var(--ink);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(var(--blur-chrome));-webkit-backdrop-filter:blur(var(--blur-chrome));
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   box-shadow:var(--shadow-md);opacity:0;visibility:hidden;transform:translateY(8px);
   transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease),visibility var(--dur-3);
@@ -831,10 +831,11 @@ footer.site{
 /* ---------- 19 余烬主题层（主题切换 / 渐变文字流光 / 指针辉光 / 喝水小人） ---------- */
 
 /* 主题切换按钮：两个图标常驻 DOM，按当前主题显示对应的一个（水合前 CSS 就能选对，
-   避免闪错图标）；玻璃小圆钮与 nav-search 同族 */
+   避免闪错图标）；玻璃小圆钮，与 to-top / nav-search 同属玻璃家族 */
 .theme-toggle{
   width:34px;height:34px;padding:0;border-radius:var(--r-full);
-  border:var(--bw-line) solid var(--line);background:var(--surface);
+  border:var(--bw-line) solid var(--glass-border);background:var(--glass-bg);
+  backdrop-filter:blur(var(--blur-chrome));-webkit-backdrop-filter:blur(var(--blur-chrome));
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
   color:var(--ink-soft);
   transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),
@@ -842,6 +843,10 @@ footer.site{
 }
 .theme-toggle:hover{border-color:var(--wood-deep);color:var(--wood-dark);transform:translateY(var(--lift-hover));}
 .theme-toggle .ico-sun,.theme-toggle .ico-moon{width:16px;height:16px;}
+/* 触屏上与 nav-search、汉堡钮同为 44px 触达目标 */
+@media (max-width:640px){
+  .theme-toggle{width:44px;height:44px;}
+}
 /* 浅色主题显示「月亮」（点击进入黑夜）；深色主题显示「太阳」 */
 :root .theme-toggle .ico-sun,[data-theme="light"] .theme-toggle .ico-sun{display:none;}
 :root .theme-toggle .ico-moon,[data-theme="light"] .theme-toggle .ico-moon{display:block;}
