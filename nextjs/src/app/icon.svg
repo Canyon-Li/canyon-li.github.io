@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB25E"/>
+      <stop offset="1" stop-color="#FF7A59"/>
+    </linearGradient>
+  </defs>
+  <!-- 与顶栏 .mark 同源的拱门印记：余烬渐变方块 + 近黑暖色拱门 -->
+  <rect width="64" height="64" rx="18" fill="url(#g)"/>
+  <path d="M20 47V31a12 12 0 0 1 24 0v16" fill="none" stroke="#2B190B" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M27 47V33a5 5 0 0 1 10 0v14" fill="none" stroke="#2B190B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M16 47h32" stroke="#2B190B" stroke-width="4" stroke-linecap="round"/>
+</svg>
