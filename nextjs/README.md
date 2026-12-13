@@ -1,7 +1,8 @@
 # Canyon · 个人网站（Next.js 版）
 
 把静态原型（`index.html` / `works.html` / `work.html` / `components.html`）
-落地成一个真实可运行、可部署的项目。设计语言：**北欧暖木**。
+落地成一个真实可运行、可部署的项目。设计语言：**余烬曙光**（Ember & Dawn，双主题大胆视觉系），
+从初版「北欧暖木」演进而来——暖纸/暖黑的底子还在，加上余烬渐变、辉光、噪点与玻璃。
 原型稿与设计文档 `DESIGN.md` 已移入本地存档 `pastDocs/`，不进仓库。
 
 ## 技术栈
@@ -11,7 +12,8 @@
 | 框架 | Next.js 16（App Router） |
 | UI | React 19 |
 | 语言 | TypeScript（strict） |
-| 内容 | 本地 Markdown + `gray-matter` + `marked` |
+| 内容 | 本地 Markdown + `gray-matter` + `marked` + `shiki`（构建时高亮，css-variables 主题） |
+| 字体 | `@fontsource` 自托管 Space Grotesk Variable / Instrument Serif，中文走系统栈 |
 | 动效 | motion（ex-Framer Motion）+ 手写指针 hook |
 | 输出 | `output: 'export'` —— 纯静态，可丢到任何静态托管 |
 
@@ -229,7 +231,10 @@ NEXT_PUBLIC_SITE_URL=https://你的域名 npm run build
 
 ## 几处刻意的取舍
 
-- **不加暗色模式。** 暖白底是这个设计的一半，暗色下整套令牌要重做，不如不做。
+- **双主题「余烬曙光」。** 浅色是黎明（暖纸底），深色是余烬（暖黑 + 琥珀→珊瑚→玫红辉光）。
+  主题令牌都在 `tokens.css` 的两个主题块里（`:root` 与 `[data-theme="dark"]`），
+  水合前内联脚本按「localStorage → 系统偏好」先定好 `<html data-theme>`，首帧不闪；
+  `contrast.mjs` 会把两套各复核一遍。渐变只做强调，不进正文——正文对比度纪律不变。
 - **没有评论、没有统计。** 想说话就写信——这是站点气质的一部分，不是功能缺失。
 - **订阅表单只做前端提示。** 静态站没有后端，与其假装提交成功，不如明确告诉用户还没接。
 - **封面是几何块拼的示意图。** 换成真实截图时保持 16:10、浅色衬底，深色截图才不会显得刺眼。
