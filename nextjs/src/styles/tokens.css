@@ -1,24 +1,26 @@
 /* ==========================================================================
-   北欧暖木 · 设计令牌（单一来源 / Single Source of Truth）
+   余烬曙光 · Ember & Dawn 设计令牌（单一来源 / Single Source of Truth）
    src/styles/tokens.css
-   由仓库根目录 assets/tokens.css 移植而来，两者内容保持一致；
-   原型改令牌时记得同步这一份。
-   所有页面必须在本文件之后加载 style.css。
+
+   双主题：浅色「黎明」（:root 默认）与深色「余烬」（[data-theme="dark"]）。
+   <html data-theme> 由 layout.tsx 的水合前内联脚本写入（localStorage → 系统偏好），
+   ThemeToggle 负责手动切换；两个主题块只差颜色与玻璃/辉光参数，其余全部共用。
+
    规则：颜色、字号、间距、圆角、描边、阴影、动效、层级 —— 一律从这里取值，
         组件样式里不允许出现硬编码的色值或尺寸。
    命名约定：--{类别}[-{变体}]，例如 --wood / --wood-deep / --wood-tint
+   对比度纪律：文字令牌必须对「承载文字的所有底色」过 AA（scripts/contrast.mjs 复核，
+        双主题各跑一遍）；--muted-2 仅装饰、禁止承载信息。
    ========================================================================== */
 
 :root{
 
   /* ---------- 主题声明 ---------- */
-  /* 本站只提供浅色主题。声明 color-scheme 后，浏览器不会因为系统处于深色模式
-     而把复选框、下拉箭头、滚动条、日期选择器等原生控件自动反色
-     ——那会让它们在暖白底上变成突兀的深色块。 */
+  /* 每个主题块各自声明 color-scheme，原生控件（复选框、滚动条）跟随当前主题反色 */
   color-scheme: light;
 
   /* ---------- 颜色 · 底色与面 ---------- */
-  --bg:#FBF8F3;              /* 页面底 · 暖白（禁止用纯白做页面底） */
+  --bg:#FBF8F3;              /* 页面底 · 黎明暖纸（禁止用纯白做页面底） */
   --bg-alt:#F5F0E8;          /* 次级区块底 · 米灰 */
   --surface:#FFFFFF;         /* 卡片面 · 唯一允许使用纯白的地方 */
   --surface-2:#F5F0E8;       /* 图框 / 占位面 */
@@ -27,7 +29,7 @@
   --ink:#33302C;             /* 主文字 · 对比度 12.4:1 */
   --ink-soft:#5C564E;        /* 正文柔 · 对比度 6.8:1 */
   --muted:#6C655D;           /* 次要信息 · 5.4:1，最不利底（木色浅底）上 4.6:1 */
-  --muted-2:#A79F93;         /* 装饰 / 占位 · 2.5:1，不可承载信息 */
+  --muted-2:#A79F93;         /* 装饰 / 占位 · 不可承载信息 */
 
   /* ---------- 颜色 · 木色（温度） ---------- */
   --wood:#DDB78C;            /* 木色主调 · 色块、进度、装饰 */
@@ -46,44 +48,86 @@
   --danger:#9E4636;          /* 错误文字 / 禁止标记 · 对比度 5.1:1 */
   --danger-tint:#F5E6E1;     /* 错误浅底 */
 
-  /* ---------- 颜色 · 描边 ---------- */
+  /* ---------- 颜色 · 余烬渐变（大胆视觉系的主强调） ----------
+     两套 ramp 各司其职：
+     --grad-text  给「渐变文字」用（Hero 高亮词、大数字），每个色停都对当前主题
+                   的页面底 ≥3:1（大字 AA），浅色是「烧得更透」的深橙→玫红；
+     --grad-cta   给「渐变填充」用（主按钮、公告条、印章），两个主题共用一段高饱和
+                   琥珀→珊瑚，上面压近黑暖字（最差 5:1），白字反而会掉到 3 段以下；
+     --grad-full  三段完整余烬，只做装饰（顶线、辉光描边），不承载文字。 */
+  --ember-a:#B45309;         /* 深琥珀 · 文字轨色停（浅色主题） */
+  --ember-b:#EA580C;         /* 珊瑚橙 · 文字轨色停（浅色主题） */
+  --ember-c:#E11D48;         /* 玫红 · 文字轨色停（浅色主题） */
+  --grad-text:linear-gradient(115deg,var(--ember-a),var(--ember-b) 55%,var(--ember-c));
+  --grad-cta:linear-gradient(115deg,#FFB25E,#FF7A59);
+  --grad-full:linear-gradient(115deg,#D97706,#F0593A 55%,#DB2777);
+  --on-grad:#2B190B;         /* 渐变填充上的文字 · 近黑暖棕，两个主题通用 */
+  --on-accent:#33230F;       /* 木色/灰绿等中明度填充上的文字（两主题的填充明度接近，通用近黑暖字） */
+
+  /* ---------- 表单状态 ---------- */
+  --field-focus-bg:#FFFDF9;  /* 输入框聚焦底（比 surface 更暖半分） */
+  --switch-knob:#FFFFFF;     /* 开关圆钮 */
+
+  /* ---------- 玻璃与辉光 ---------- */
+  --header-bg:rgba(251,248,243,.8);   /* 顶栏玻璃底（配合 backdrop blur） */
+  --glass-bg:rgba(255,255,255,.6);    /* 玻璃卡片底 */
+  --glass-border:rgba(51,48,44,.12);  /* 玻璃卡片描边 */
+  --glow-ember:0 12px 48px rgba(234,88,12,.16);   /* 主按钮 / 强调元素的外发光 */
+  --glow-card:0 16px 48px rgba(234,88,12,.10);    /* 卡片 hover 的余烬辉光 */
+
+  /* ---------- 噪点（全站胶片颗粒，贴在 body::after 上） ---------- */
+  --noise-opacity:.035;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* ---------- 公告条 ---------- */
+  --announce-bg:var(--grad-cta);   /* 余烬渐变条 · 顶部第一眼 */
+  --announce-fg:var(--on-grad);
+  --announce-line:rgba(43,25,11,.45);
+
+  /* ---------- 遮罩 ---------- */
+  --scrim:rgba(51,48,44,.32);      /* 模态背后的压暗层（搜索面板等） */
+
+  /* ---------- 描边 ---------- */
   --hair-soft:rgba(51,48,44,.07);   /* 底纹网格线 */
   --hair:rgba(51,48,44,.12);        /* 默认发丝线 · 内容内部的弱线 */
-  --line:#DFCDB4;                   /* 结构实线 · 暖棕，外框（区块/顶栏分隔）专用，比 --hair 更实、比 --wood-deep 更哑；
-                                       装饰用途，不要求 3:1（1.4.11 不适用） */
+  --line:#DFCDB4;                   /* 结构实线 · 暖棕，外框（区块/顶栏分隔）专用 */
   --hair-strong:rgba(51,48,44,.24); /* 强调描边 · 按钮、标签、卡片边（装饰，不要求 3:1） */
   --hair-field:rgba(51,48,44,.57);  /* 表单控件描边 · 唯一要过 1.4.11 的发丝线（≥3:1） */
 
-  /* ---------- 字体 ---------- */
+  /* ---------- 字体 ----------
+     三轨制升级为四轨：display（大标题，Space Grotesk 拉丁 + 系统中文黑体）/ serif
+     （长文阅读轨）/ sans（UI 轨）/ accent（引言与斜体强调的衬线）。
+     Space Grotesk 与 Instrument Serif 经 @fontsource 自托管，构建期内联，无运行时请求。 */
   --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --font-serif:Georgia,"Times New Roman","Source Han Serif SC","Noto Serif CJK SC","Songti SC",SimSun,serif;
-  /* 纯系统衬线栈：拉丁交给 Georgia，中文按平台落到思源宋 / 宋体。
-     未来可选自托管子集化的思源宋体，统一中英文的衬线形；在那之前不加载任何字体文件。 */
+  --font-display:"Space Grotesk Variable",var(--font-sans);
+  --font-accent:"Instrument Serif",Georgia,"Source Han Serif SC","Songti SC",serif;
   --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
-  --fs-display:clamp(28.8px,19.2px + 3vw,44.8px); /* H1：参考站同款公式，上限从 50 收到 44.8 */
-  --fs-h2:20px;              /* 区块标题（原 22） */
-  --fs-h3:16px;              /* 卡片与列表标题（原 17） */
-  --fs-h4:14.5px;            /* 小标题（原 15） */
-  --fs-lg:16px;              /* lede 等强调正文（原 16.5） */
+  --fs-display:clamp(30px,20px + 2.6vw,48px);   /* 内页 H1 */
+  --fs-display-hero:clamp(40px,22px + 5vw,76px);/* 首页 Hero 超大字 · 大胆视觉系的锚点 */
+  --fs-h2:22px;              /* 区块标题（随大胆化上调一档） */
+  --fs-h3:17px;              /* 卡片与列表标题 */
+  --fs-h4:14.5px;            /* 小标题 */
+  --fs-lg:16px;              /* lede 等强调正文 */
   --fs-body:16px;
-  --fs-reading:19px;         /* 长文正文字号（衬线轨）；参考站读文同为 19px，不随这轮 UI 缩字 */
+  --fs-reading:19px;         /* 长文正文字号（衬线轨） */
   --fs-sm:13.5px;
   --fs-xs:12.5px;
   --fs-cap:12px;
   --fs-micro:11px;
 
-  --lh-tight:1.26;
+  --lh-tight:1.18;           /* 超大 display 的行高（中文大标题比小标题更紧） */
   --lh-normal:1.75;
-  --lh-reading:1.7;          /* 读文行高；参考站 1.65 对拉丁合适，中文收在 1.7 兼顾密度与易读 */
+  --lh-reading:1.7;          /* 读文行高 */
   --lh-loose:1.9;
 
   --fw-regular:400;          /* 正文字重 */
-  --fw-medium:500;           /* 次强调 · 注意：宋体/雅黑等中文字体没有真实 500 档，会落回 400 渲染 */
-  --fw-bold:700;             /* 标题专用 · 中文字体没有 500 档，标题必须用 700 才能与正文拉开粗细 */
+  --fw-medium:500;           /* 次强调 */
+  --fw-bold:700;             /* 标题 · display 轨在拉丁上由 Space Grotesk 提供真实 700 档 */
 
   --measure:46ch;            /* 段落行宽上限 */
-  --measure-wide:72ch;       /* 长文正文行宽上限（约 720px） */
+  --measure-wide:72ch;       /* 长文正文行宽上限 */
 
   /* ---------- 间距（4px 基准） ---------- */
   --sp-1:4px;
@@ -98,21 +142,42 @@
 
   /* ---------- 圆角 ---------- */
   --r-xs:6px;                /* 小控件 · 勾选框、键盘键 */
-  --r-sm:8px;                /* 输入框、小卡片 */
-  --r-md:12px;               /* 卡片、提示块 */
-  --r-lg:18px;               /* 大容器、订阅区块 */
-  --r-xl:26px;               /* 大面板 */
+  --r-sm:10px;               /* 输入框、小卡片 */
+  --r-md:14px;               /* 卡片、提示块 */
+  --r-lg:20px;               /* 大容器、订阅区块 */
+  --r-xl:28px;               /* 大面板 */
   --r-full:999px;            /* 胶囊 · 按钮、标签、头像 */
 
-  /* ---------- 描边 ---------- */
+  /* ---------- 描边宽度 ---------- */
   --bw-hair:0.5px;           /* 卡片与容器的轮廓线 */
   --bw-line:1px;             /* 分隔线、图标描边 */
   --bw-focus:2px;            /* 焦点环 */
 
-  /* ---------- 阴影（克制使用） ---------- */
+  /* ---------- 阴影（克制使用；辉光是新的「阴影」） ---------- */
   --shadow-sm:0 1px 2px rgba(51,48,44,.05);   /* 卡片悬停 */
   --shadow-md:0 8px 24px rgba(51,48,44,.07);  /* 浮动按钮 */
   --shadow-lg:0 18px 48px rgba(51,48,44,.10); /* 模态 / 抽屉 */
+
+  /* ---------- 代码高亮（Shiki CSS 变量主题 · 浅色「黎明」） ----------
+     lib/content.ts 用 shiki/core 的 createCssVariablesTheme 现造主题（v4 不再内置），
+     输出的 token 颜色全部落到下面这些 --shiki-* 变量上；深色主题只换这一组值，
+     代码块自动跟随主题。--shiki-background 设为代码底色，直接喂给输出 <pre> 的内联样式 */
+  --code-bg:#F5F0E8;
+  --code-border:rgba(51,48,44,.12);
+  --shiki-foreground:#4A443C;
+  --shiki-background:var(--code-bg);
+  --shiki-token-comment:#98907F;
+  --shiki-token-keyword:#B45309;
+  --shiki-token-string:#5C6B57;
+  --shiki-token-string-expression:#5C6B57;
+  --shiki-token-function:#C2410C;
+  --shiki-token-constant:#BE185D;
+  --shiki-token-parameter:#6C655D;
+  --shiki-token-punctuation:#6C655D;
+  --shiki-token-property:#9A4A07;
+  --shiki-token-tag:#C2410C;
+  --shiki-token-attribute:#5C6B57;
+  --shiki-token-link:#B45309;
 
   /* ---------- 动效 ---------- */
   --dur-1:180ms;             /* 颜色、透明度等微反馈 */
@@ -124,22 +189,23 @@
   --lift-card:-3px;          /* 卡片悬停位移 */
   --shift-enter:14px;        /* 入场初始位移 */
 
-  /* ---------- 动效 · 进阶（全站动效升级，见 docs/animation-proposal.md 统一规范 1：
-     JS 驱动的动效也一律从这里取值，src/lib/anim.ts 负责解析） ---------- */
+  /* ---------- 动效 · 进阶（JS 驱动的动效也一律从这里取值，src/lib/anim.ts 负责解析） ---------- */
   --ease-curtain:cubic-bezier(.76,0,.24,1);    /* 幕布滑出 */
   --ease-spring:cubic-bezier(.34,1.56,.64,1);  /* 带回弹的归位（倾斜、磁性、卡片收尾） */
+  --ease-out-soft:cubic-bezier(.16,1,.3,1);    /* expo 型出场 · Hero 逐字与页面过渡 */
   --dur-intro-delay:200ms;   /* 幕布落定到站名浮现的停顿 */
   --dur-intro-letter:80ms;   /* 开场站名逐字间隔 */
   --dur-intro-stroke:600ms;  /* 太阳图标描线 */
   --dur-intro-hold:400ms;    /* 站名完整后的停顿 */
   --dur-intro-exit:320ms;    /* 单层幕布滑出视口 */
   --dur-intro-layer:120ms;   /* 幕布层之间的错峰间隔 */
-  --dur-page:320ms;          /* 页面切换过渡 */
-  --shift-page:12px;         /* 页面切换初始位移 */
-  --dur-word:420ms;          /* Hero 逐词 / 开场站名逐字单步 */
+  --dur-page:380ms;          /* 页面切换过渡（加了微缩放，稍放慢一拍） */
+  --shift-page:14px;         /* 页面切换初始位移 */
+  --scale-page:.995;         /* 页面切换初始微缩 */
+  --dur-word:480ms;          /* Hero 逐词 / 开场站名逐字单步 */
   --dur-stagger:40ms;        /* Hero 逐词间隔 */
   --dur-follow:80ms;         /* 标题完成后各元素的梯次间隔 */
-  --shift-word:20px;         /* 逐词入场初始位移 */
+  --shift-word:26px;         /* 逐词入场初始位移 */
   --shift-intro:24px;        /* 开场站名逐字初始位移 */
   --tilt-perspective:800px;  /* 卡片 3D 倾斜透视距离 */
   --tilt-max:5deg;           /* 卡片最大倾斜角 */
@@ -152,22 +218,118 @@
   --parallax-max:24px;       /* 视差位移上限 */
   --dur-marquee:9s;          /* 公告条跑马灯单份循环时长 */
   --readbar-h:2px;           /* 阅读进度条高度 */
+  --dur-shimmer:3.6s;        /* 渐变文字流光循环 */
+  --dur-aurora:26s;          /* Hero 极光辉光漂移循环 */
+  --glow-size:560px;         /* 指针辉光直径 */
+  --dur-glow:90ms;           /* 指针辉光跟随（短线性） */
 
   /* ---------- 布局 ---------- */
   --maxw:1080px;             /* 内容容器最大宽 */
   --maxw-narrow:760px;       /* 长文正文容器 */
-  --maxw-reading:680px;      /* 读文列宽，对应 swyx.io 的 min(72ch,42.5rem)，中文 19px 下约 36 字/行 */
-  --maxw-post:1240px;        /* 文章页外壳：680 纸居中 + 两侧留白，目录住右留白（≤1100px 视口收起目录） */
+  --maxw-reading:680px;      /* 读文列宽，中文 19px 下约 36 字/行 */
+  --maxw-post:1240px;        /* 文章页外壳：680 纸居中 + 两侧留白，目录住右留白 */
   --gutter:32px;             /* 桌面左右留白 */
   --gutter-sm:22px;          /* 移动端左右留白 */
   --grid-gap:var(--sp-5);    /* 栅格间距 */
   /* 断点（媒体查询内联使用，CSS 变量不能用于 @media）：
-     900px 侧栏塌陷 · 860px 单列 + 抽屉导航 */
+     900px 侧栏塌陷 · 860px 单列 + 抽屉导航 · 1100px 文章目录收起 */
 
   /* ---------- 层级 ---------- */
   --z-header:50;
   --z-drawer:55;
   --z-top:60;
   --z-modal:70;              /* 搜索面板等全屏浮层，必须高于回到顶部 */
-  --z-intro:80;              /* 开场揭幕幕布，盖住一切且只在会话首次访问出现 */
+  --z-intro:80;              /* 开场揭幕幕布 */
+  --z-grain:90;              /* 全站噪点颗粒 · 盖在一切之上但不承接交互 */
+}
+
+/* ==========================================================================
+   深色主题 · 余烬 Ember（熄灯后的炉火）
+   只覆盖「随主题变化」的令牌：底色、文字、木色/灰绿、渐变色停、玻璃与辉光、
+   阴影、噪点强度、公告条与代码高亮。字号/间距/动效全部继承 :root。
+   ========================================================================== */
+[data-theme="dark"]{
+  color-scheme: dark;
+
+  /* 底色与面：暖黑系，不用纯黑（纯黑会把余烬的暖意吃掉） */
+  --bg:#16120E;
+  --bg-alt:#1E1812;
+  --surface:#221B14;
+  --surface-2:#2A2119;
+
+  /* 文字：暖白系，最暗的 --muted 也要对所有底 ≥4.5:1 */
+  --ink:#F5EDE3;
+  --ink-soft:#D3C5B4;
+  --muted:#AC9B87;
+  --muted-2:#6E6152;
+
+  /* 木色：整体提亮一档，描边/焦点（--wood-strong）对 surface ≥3:1（1.4.11） */
+  --wood:#E5B37B;
+  --wood-deep:#D69D5F;
+  --wood-strong:#D69D5F;
+  --wood-dark:#EFC68E;       /* 木色文字 · 对 bg 约 11:1 */
+  --wood-tint:#33271A;
+
+  /* 灰绿：提亮，文字档对 bg ≥4.5:1 */
+  --sage:#A8BBAA;
+  --sage-deep:#8FA583;
+  --sage-text:#C6D4BE;
+  --sage-tint:#232A20;
+
+  --danger:#E58A75;
+  --danger-tint:#33201B;
+
+  /* 余烬色停（深色主题用高饱和亮色，每个色停对 bg ≥3:1） */
+  --ember-a:#FFC97A;
+  --ember-b:#FF8A5C;
+  --ember-c:#F06BB2;
+
+  /* 玻璃与辉光：深色下玻璃面变暗、辉光变实 —— 辉光是深色主题的「高光语言」 */
+  --header-bg:rgba(22,18,14,.72);
+  --glass-bg:rgba(34,27,20,.62);
+  --glass-border:rgba(245,237,227,.14);
+  --glow-ember:0 12px 48px rgba(255,138,92,.24);
+  --glow-card:0 16px 48px rgba(255,138,92,.15);
+
+  --noise-opacity:.05;
+
+  /* 公告条：深色下改用暗面 + 余烬描边，避免亮渐变条压过正文 Hero */
+  --announce-bg:#241D17;
+  --announce-fg:#F5EDE3;
+  --announce-line:rgba(255,138,92,.4);
+
+  --scrim:rgba(8,6,4,.6);
+
+  /* 描边：由墨色透明度换成暖白透明度 */
+  --hair-soft:rgba(245,237,227,.06);
+  --hair:rgba(245,237,227,.11);
+  --line:#3C3126;
+  --hair-strong:rgba(245,237,227,.26);
+  --hair-field:rgba(245,237,227,.5);
+
+  /* 阴影换成夜色；辉光兜住层次 */
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow-md:0 10px 30px rgba(0,0,0,.5);
+  --shadow-lg:0 24px 64px rgba(0,0,0,.6);
+
+  --field-focus-bg:#2A2119;
+  --switch-knob:#F5EDE3;
+
+  /* 代码高亮 · 余烬夜 */
+  --code-bg:#1B1510;
+  --code-border:rgba(245,237,227,.11);
+  --shiki-foreground:#E8DCCC;
+  --shiki-background:var(--code-bg);
+  --shiki-token-comment:#8A7A66;
+  --shiki-token-keyword:#FF9E6B;
+  --shiki-token-string:#B5C99A;
+  --shiki-token-string-expression:#B5C99A;
+  --shiki-token-function:#FFD08A;
+  --shiki-token-constant:#F0A8C0;
+  --shiki-token-parameter:#D3C5B4;
+  --shiki-token-punctuation:#AC9B87;
+  --shiki-token-property:#FFB25E;
+  --shiki-token-tag:#FF9E6B;
+  --shiki-token-attribute:#B5C99A;
+  --shiki-token-link:#FF9E6B;
 }

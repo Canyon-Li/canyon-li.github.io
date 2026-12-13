@@ -17,6 +17,12 @@ export const site = {
   job: 'AI Agent 开发者',
   /** TODO 待填：留空时「关于」页与首页都不渲染「现居」那一行 */
   location: '' as string,
+  /** 顶部公告条：改文案就在这里，不用动 layout.tsx */
+  announce: {
+    text: 'Peregrine 开源：本地优先的 Agent 工作台',
+    href: '/works/peregrine',
+    link: '看项目',
+  },
   now: '在做 Peregrine · 在读 letta / llama_index / ragflow 的源码 · 不固定更新',
   /** /now 页的「最后更新」日期，改内容时一起改这里 */
   nowUpdated: '2026-10-11',

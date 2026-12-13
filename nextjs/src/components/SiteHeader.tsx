@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Search } from '@/components/Search';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { useFocusTrap } from '@/components/useFocusTrap';
 import { site } from '@/lib/site';
 
@@ -66,6 +67,7 @@ export function SiteHeader() {
 
         <div className="nav-actions">
           <Search />
+          <ThemeToggle />
           <button
             ref={toggleRef}
             className="nav-toggle"
