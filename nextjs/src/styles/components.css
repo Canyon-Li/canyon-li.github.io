@@ -32,8 +32,7 @@ a{color:inherit;text-decoration:none;}
 img,svg{display:block;max-width:100%;}
 button,input,select,textarea{font:inherit;color:inherit;}
 hr{border:0;border-top:var(--bw-line) solid var(--hair);margin:var(--sp-7) 0;}
-::selection{background:var(--wood-tint);color:var(--ink);}
-[data-theme="dark"] ::selection{background:rgba(255,138,92,.32);color:var(--ink);}
+::selection{background:var(--selection-bg);color:var(--ink);}
 :focus-visible{outline:var(--bw-focus) solid var(--wood-strong);outline-offset:3px;border-radius:var(--r-xs);}
 
 /* ---------- 2 版式与栅格 ---------- */
@@ -259,7 +258,7 @@ header.site{
   pointer-events:none;
 }
 .btn-solid:hover::after{transform:skewX(-18deg) translateX(360px);}
-.btn-wood{background:var(--wood);color:#4A3A26;border-color:var(--wood);}
+.btn-wood{background:var(--wood);color:var(--on-accent);border-color:var(--wood);}
 .btn-wood:hover{background:var(--wood-deep);border-color:var(--wood-deep);color:var(--on-accent);}
 .btn-sage{background:var(--sage-tint);color:var(--sage-text);border-color:transparent;}
 .btn-sage:hover{background:var(--sage);color:var(--on-accent);border-color:transparent;}
@@ -302,7 +301,7 @@ header.site{
   display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-cap);
   padding:3px 9px;border-radius:var(--r-xs);background:var(--bg-alt);color:var(--ink-soft);
 }
-.badge-new{background:var(--wood);color:#4A3A26;}
+.badge-new{background:var(--wood);color:var(--on-accent);}
 .badge-live{background:var(--sage-tint);color:var(--sage-text);}
 .badge-live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sage-deep);}
 .chips{display:flex;flex-wrap:wrap;gap:10px;}
@@ -312,7 +311,7 @@ header.site{
   transition:background var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease);
 }
 .chip:hover{background:var(--surface);border-color:var(--wood-deep);}
-.chip[aria-pressed="true"]{background:var(--wood);border-color:var(--wood);color:#4A3A26;}
+.chip[aria-pressed="true"]{background:var(--wood);border-color:var(--wood);color:var(--on-accent);}
 .kbd{
   font-family:var(--font-mono);font-size:var(--fs-cap);padding:2px 7px;
   border:var(--bw-line) solid var(--hair-strong);border-bottom-width:2px;border-radius:var(--r-xs);
