@@ -26,8 +26,8 @@ const PORT = Number(process.env.CDP_PORT ?? 9333);
 const shots = [
   { name: '01-home', path: '/', width: 1280 },
   { name: '02-works', path: '/works/', width: 1280 },
-  { name: '03-work-duji', path: '/works/duji/', width: 1280 },
-  { name: '04-post', path: '/posts/local-first/', width: 1280 },
+  { name: '03-work-peregrine', path: '/works/peregrine/', width: 1280 },
+  { name: '04-post', path: '/posts/wordpress-to-static/', width: 1280 },
   { name: '05-about', path: '/about/', width: 1280 },
   { name: '06-archive', path: '/archive/', width: 1280 },
   { name: '07-now', path: '/now/', width: 1280 },
