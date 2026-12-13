@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
+import { ProfileCard } from '@/components/ProfileCard';
 import { Subscribe } from '@/components/Subscribe';
-import { Breadcrumb, SectionHead, Stats, Tag } from '@/components/ui';
+import { Breadcrumb, SectionHead, Stats } from '@/components/ui';
 import { getPosts, getWorks } from '@/lib/content';
 import { site, timeline } from '@/lib/site';
 
@@ -41,26 +42,26 @@ export default async function AboutPage() {
               「粗糙的开始最重要。」
             </blockquote>
 
-            <ul className="mt-6" style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
+            <ul className="link-stack mt-6">
               <li className="flex wrap-gap flex-center">
                 <Link className="link-arrow" href="/works">
                   看我做的东西
-                  <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                  <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
                 </Link>
-                <span className="body-sm" style={{ color: 'var(--ink-soft)' }}>
+                <span className="body-sm">
                   每个项目都写了为什么做、怎么取舍、结果如何
                 </span>
               </li>
               <li className="flex wrap-gap flex-center">
                 <Link className="link-arrow" href="/posts">
                   读我在写什么
-                  <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                  <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
                 </Link>
               </li>
               <li className="flex wrap-gap flex-center">
                 <Link className="link-arrow" href="#contact">
                   联系方式
-                  <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                  <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
                 </Link>
               </li>
             </ul>
@@ -74,52 +75,7 @@ export default async function AboutPage() {
           </div>
 
           <div className="reveal">
-            <div className="card-profile">
-              <span className="avatar" aria-hidden="true">
-                C
-              </span>
-              <div>
-                <div className="h4">{site.name}</div>
-                <div className="body-sm">{site.job}</div>
-                <div className="flex gap-2 mt-2">
-                  <Tag>Agent</Tag>
-                  <Tag variant="wood">RAG</Tag>
-                  <Tag variant="ink">安全</Tag>
-                </div>
-              </div>
-            </div>
-
-            <dl className="mt-6" style={{ borderTop: 'var(--bw-line) solid var(--hair)' }}>
-              {site.location ? (
-                <div className="about-row">
-                  <dt>现居</dt>
-                  <dd>{site.location}</dd>
-                </div>
-              ) : null}
-              <div className="about-row">
-                <dt>职业</dt>
-                <dd>{site.job}</dd>
-              </div>
-              <div className="about-row">
-                <dt>在做</dt>
-                <dd>Agent 运行时与 RAG</dd>
-              </div>
-              <div className="about-row">
-                <dt>邮箱</dt>
-                <dd className="mono">{site.email}</dd>
-              </div>
-              <div className="about-row">
-                <dt>状态</dt>
-                <dd>
-                  <span className="badge badge-live">持续开源</span>
-                </dd>
-              </div>
-            </dl>
-
-            <div className="note mt-6">
-              <Icon name="star" size="xs" style={{ position: 'absolute', left: -8, top: -10 }} />
-              源码已在 GitHub 开源。欢迎测试，也欢迎开 issue 和 PR —— 我会尽快回复。
-            </div>
+            <ProfileCard note="源码已在 GitHub 开源。欢迎测试，也欢迎开 issue 和 PR —— 我会尽快回复。" />
           </div>
         </div>
       </div>
@@ -175,7 +131,7 @@ export default async function AboutPage() {
                 rel="noreferrer"
               >
                 看这个 PR
-                <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
               </a>
             </div>
 
@@ -191,7 +147,7 @@ export default async function AboutPage() {
                 rel="noreferrer"
               >
                 看这个 PR
-                <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
               </a>
             </div>
 
@@ -206,7 +162,7 @@ export default async function AboutPage() {
                 rel="noreferrer"
               >
                 看这个 PR
-                <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
               </a>
             </div>
           </div>
@@ -218,8 +174,8 @@ export default async function AboutPage() {
         <div className="wrap-narrow center reveal">
           <Icon name="star" size="md" style={{ margin: '0 auto' }} />
           <blockquote className="pull mt-6 quote-lg">
-            「简单不是少，而是<strong style={{ fontWeight: 500 }}>刚刚够</strong>。」
-            <cite className="mt-4" style={{ display: 'block' }}>
+            「简单不是少，而是<strong className="fw-medium">刚刚够</strong>。」
+            <cite className="mt-4">
               —— JeRAG 名字的来源（Je = Just Enough）
             </cite>
           </blockquote>

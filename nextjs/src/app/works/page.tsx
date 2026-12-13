@@ -19,7 +19,7 @@ export default async function WorksPage() {
       <div className="wrap page-head">
         <Breadcrumb items={[{ href: '/', label: '首页' }, { label: '项目' }]} />
 
-        <span className="eyebrow mt-6" style={{ display: 'inline-flex' }}>
+        <span className="eyebrow mt-6">
           <span className="dot dot-wood" />
           项目 · {works.length} 个
         </span>

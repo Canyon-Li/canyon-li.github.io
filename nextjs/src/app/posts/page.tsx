@@ -19,7 +19,7 @@ export default async function PostsPage() {
       <div className="wrap page-head">
         <Breadcrumb items={[{ href: '/', label: '首页' }, { label: '文章' }]} />
 
-        <span className="eyebrow mt-6" style={{ display: 'inline-flex' }}>
+        <span className="eyebrow mt-6">
           <span className="dot" />
           文章 · {posts.length} 篇
         </span>

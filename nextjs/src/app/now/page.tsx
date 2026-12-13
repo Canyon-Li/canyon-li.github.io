@@ -56,7 +56,7 @@ export default async function NowPage() {
       <div className="wrap page-head">
         <Breadcrumb items={[{ href: '/', label: '首页' }, { label: '近况' }]} />
 
-        <span className="eyebrow mt-6" style={{ display: 'inline-flex' }}>
+        <span className="eyebrow mt-6">
           <span className="dot" />
           近况 · 最后更新 {formatDate(site.nowUpdated)}
         </span>
@@ -75,7 +75,7 @@ export default async function NowPage() {
           </Link>
           <a className="btn btn-sm btn-ghost" href={`mailto:${site.email}`}>
             写封信
-            <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+            <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
           </a>
         </div>
       </div>
@@ -96,7 +96,7 @@ export default async function NowPage() {
               {item.link ? (
                 <Link className="link-arrow mt-4" href={item.link.href}>
                   {item.link.label}
-                  <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                  <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
                 </Link>
               ) : null}
             </div>

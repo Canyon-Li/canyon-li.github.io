@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
 import { HeroIntro } from '@/components/HeroIntro';
+import { ProfileCard } from '@/components/ProfileCard';
 import { Subscribe } from '@/components/Subscribe';
 import { WorksFilter } from '@/components/WorksFilter';
-import { PostList, SectionHead, Stats, Tag } from '@/components/ui';
+import { PostList, SectionHead, Stats } from '@/components/ui';
 import { getFeaturedWorks, getLatestPosts, getAllTags, getPosts, getWorks } from '@/lib/content';
 import { site, timeline } from '@/lib/site';
 
@@ -108,7 +109,7 @@ export default async function HomePage() {
           <span className="text">{site.now}</span>
           <Link className="link-arrow more" href="/now">
             全部近况
-            <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+            <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
           </Link>
         </div>
       </div>
@@ -138,12 +139,12 @@ export default async function HomePage() {
             <div className="flex between wrap-gap mt-6 flex-center">
               <Link className="link-arrow" href="/posts">
                 按月归档
-                <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
               </Link>
               {topTag ? (
                 <Link className="link-arrow" href={`/tags/${encodeURIComponent(topTag)}`}>
                   按标签看
-                  <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                  <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
                 </Link>
               ) : null}
             </div>
@@ -164,7 +165,7 @@ export default async function HomePage() {
               这个站放我做过的 AI Agent 项目和写过的文章。最近在埋头做 Peregrine，
               一个本地优先的对话式 Agent 工作台。等它长到能说清楚的程度，我会写一篇完整的。
             </p>
-            <blockquote className="pull mt-6" style={{ fontSize: 16, color: 'var(--ink-soft)' }}>
+            <blockquote className="pull pull-quiet mt-6">
               如果你也在做类似的事，欢迎写封信给我，聊聊。
             </blockquote>
 
@@ -174,7 +175,7 @@ export default async function HomePage() {
               </a>
               <Link className="link-arrow" href="/about">
                 或者看看我在做什么
-                <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+                <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
               </Link>
             </div>
 
@@ -182,52 +183,7 @@ export default async function HomePage() {
           </div>
 
           <div className="reveal">
-            <div className="card-profile">
-              <span className="avatar" aria-hidden="true">
-                C
-              </span>
-              <div>
-                <div className="h4">{site.name}</div>
-                <div className="body-sm">{site.job}</div>
-                <div className="flex gap-2 mt-2">
-                  <Tag>Agent</Tag>
-                  <Tag variant="wood">RAG</Tag>
-                  <Tag variant="ink">安全</Tag>
-                </div>
-              </div>
-            </div>
-
-            <dl className="mt-6" style={{ borderTop: 'var(--bw-line) solid var(--hair)' }}>
-              {site.location ? (
-                <div className="about-row">
-                  <dt>现居</dt>
-                  <dd>{site.location}</dd>
-                </div>
-              ) : null}
-              <div className="about-row">
-                <dt>职业</dt>
-                <dd>{site.job}</dd>
-              </div>
-              <div className="about-row">
-                <dt>在做</dt>
-                <dd>Agent 运行时与 RAG</dd>
-              </div>
-              <div className="about-row">
-                <dt>邮箱</dt>
-                <dd className="mono">{site.email}</dd>
-              </div>
-              <div className="about-row">
-                <dt>状态</dt>
-                <dd>
-                  <span className="badge badge-live">持续开源</span>
-                </dd>
-              </div>
-            </dl>
-
-            <div className="note mt-6">
-              <Icon name="star" size="xs" style={{ position: 'absolute', left: -8, top: -10 }} />
-              回信通常在两三天内。
-            </div>
+            <ProfileCard note="回信通常在两三天内。" />
           </div>
         </div>
       </section>

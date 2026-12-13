@@ -21,7 +21,7 @@ export default async function ArchivePage() {
       <div className="wrap page-head">
         <Breadcrumb items={[{ href: '/', label: '首页' }, { href: '/posts', label: '文章' }, { label: '归档' }]} />
 
-        <span className="eyebrow mt-6" style={{ display: 'inline-flex' }}>
+        <span className="eyebrow mt-6">
           <span className="dot" />
           归档 · {years.length} 年 · {posts.length} 篇
         </span>
@@ -36,7 +36,7 @@ export default async function ArchivePage() {
           </Link>
           <Link className="btn btn-sm btn-ghost" href="/rss.xml">
             订阅 RSS
-            <Icon name="arrow-r" size="xs" style={{ width: 14, height: 10 }} />
+            <Icon name="arrow-r" size="xs" style={{ width: 16, height: 10 }} />
           </Link>
         </div>
       </div>

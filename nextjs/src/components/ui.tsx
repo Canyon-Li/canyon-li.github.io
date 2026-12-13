@@ -130,7 +130,7 @@ export function PostList({ posts, empty = '这里还空着。' }: { posts: Post[
             </span>
             <span className="flex-center gap-4">
               {post.tags[0] ? <Tag>{post.tags[0]}</Tag> : null}
-              <Icon name="arrow-r" size="xs" tone="ink" className="go" style={{ width: 18, height: 11 }} />
+              <Icon name="arrow-r" size="xs" tone="ink" className="go" style={{ width: 16, height: 10 }} />
             </span>
           </Link>
         </li>
@@ -216,7 +216,7 @@ export function WorkCard({ work }: { work: Work }) {
           </span>
           <Link className="link-arrow" href={`/works/${work.slug}`}>
             查看
-            <Icon name="arrow-r" size="xs" tone="ink" style={{ width: 14, height: 10 }} />
+            <Icon name="arrow-r" size="xs" tone="ink" style={{ width: 16, height: 10 }} />
           </Link>
         </div>
       </div>

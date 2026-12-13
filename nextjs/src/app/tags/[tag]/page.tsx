@@ -43,7 +43,7 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
       <div className="wrap page-head">
         <Breadcrumb items={[{ href: '/', label: '首页' }, { href: '/posts', label: '文章' }, { label: name }]} />
 
-        <span className="eyebrow mt-6" style={{ display: 'inline-flex' }}>
+        <span className="eyebrow mt-6">
           <span className="dot" />
           标签 · {posts.length} 篇
         </span>

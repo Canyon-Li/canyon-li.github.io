@@ -185,6 +185,10 @@
 }
 .about-row:last-child{border-bottom:0;}
 .about-row dt{color:var(--muted);}
+/* 档案卡下的信息行列表（ProfileCard 共用）：上缘一条发丝线与卡片脱开 */
+.profile-list{margin-top:var(--sp-6);border-top:var(--bw-line) solid var(--hair);}
+/* 链接纵列（关于页「我在意的事」） */
+.link-stack{display:grid;gap:var(--sp-3);justify-items:start;}
 
 /* 大字引用 */
 .quote-lg{font-family:var(--font-serif);border:0;padding:0;font-size:var(--fs-quote-lg);line-height:var(--lh-reading);}
