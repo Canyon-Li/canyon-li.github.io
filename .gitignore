@@ -23,3 +23,4 @@ pastDocs/
 .DS_Store
 Thumbs.db
 *.log
+.zcode/
