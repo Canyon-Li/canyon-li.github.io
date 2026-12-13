@@ -19,7 +19,10 @@ export type IconName =
   | 'spark'
   | 'search'
   | 'up'
-  | 'arrow-r';
+  | 'arrow-r'
+  | 'mail'
+  | 'github'
+  | 'rss';
 
 type Tone = 'wood' | 'sage' | 'ink';
 type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl';

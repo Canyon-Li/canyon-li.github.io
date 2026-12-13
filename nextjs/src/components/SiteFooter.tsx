@@ -22,13 +22,13 @@ export function SiteFooter() {
             </p>
             <div className="flex gap-3 mt-5">
               <a className="btn btn-icon-sm" href={`mailto:${site.email}`} aria-label="写邮件">
-                <Icon name="moon" size="xs" />
+                <Icon name="mail" size="xs" />
               </a>
               <a className="btn btn-icon-sm" href={site.github} aria-label="GitHub">
-                <Icon name="diamond" size="xs" />
+                <Icon name="github" size="xs" />
               </a>
               <Link className="btn btn-icon-sm" href="/rss.xml" aria-label="RSS 订阅">
-                <Icon name="wave" size="xs" />
+                <Icon name="rss" size="xs" />
               </Link>
             </div>
           </div>
