@@ -4,21 +4,26 @@ import { HeroIntro } from '@/components/HeroIntro';
 import { Subscribe } from '@/components/Subscribe';
 import { WorksFilter } from '@/components/WorksFilter';
 import { PostList, SectionHead, Stats, Tag } from '@/components/ui';
-import { getFeaturedWorks, getFeaturedPosts, getAllTags, getPosts, getWorks } from '@/lib/content';
+import { getFeaturedWorks, getLatestPosts, getAllTags, getPosts, getWorks } from '@/lib/content';
 import { site, timeline } from '@/lib/site';
 
-export default function HomePage() {
-  const works = getWorks();
-  const featured = getFeaturedWorks(3);
-  const posts = getPosts();
+export default async function HomePage() {
+  const works = await getWorks();
+  const featured = await getFeaturedWorks(3);
+  const posts = await getPosts();
   // 取实际用得最多的标签，而不是写死一个 —— 写死的那个会随内容变动失效
-  const topTag = getAllTags()[0]?.tag;
-  const featuredPosts = getFeaturedPosts(3);
+  const topTag = (await getAllTags())[0]?.tag;
+  const latestPosts = await getLatestPosts(3);
 
   return (
     <>
-      {/* ============ Hero：项目优先，紧凑排版 ============ */}
-      <section className="section-plain">
+      {/* ============ Hero：超大字 + 余烬辉光（aurora 层纯装饰，aria-hidden） ============ */}
+      <section className="section-plain hero-section">
+        <div className="hero-aurora" aria-hidden="true">
+          <i className="a1" />
+          <i className="a2" />
+          <i className="a3" />
+        </div>
         <div className="wrap grid grid-side hero">
           {/* Hero 内容由客户端子组件编排逐词入场（建议三），外层容器与结构保持不变 */}
           <div className="rel reveal">
@@ -31,6 +36,7 @@ export default function HomePage() {
             <Icon name="branch" size="md" tone="sage" className="orn-abs" style={{ left: -14, bottom: 64 }} parallax={0.5} />
             <Icon name="dots" size="sm" tone="ink" className="orn-abs" style={{ left: -4, top: 16 }} parallax={0.8} />
 
+            {/* 肖像占位：拱形画框 + 余烬渐变 mesh（换成自己的照片即可，结构见 globals.css .portrait-mesh） */}
             <div className="arch arch-tall rel portrait">
               <svg
                 className="ticks"
@@ -42,34 +48,8 @@ export default function HomePage() {
               >
                 <path d="M0 6V0h6M94 0h6v6M100 94v6h-6M6 100H0v-6" />
               </svg>
-              <i
-                className="layer"
-                style={{ left: 0, right: 0, bottom: 0, height: '36%', background: 'var(--wood)', opacity: 0.9 }}
-              />
-              <i
-                className="layer"
-                style={{
-                  left: '14%',
-                  bottom: 0,
-                  width: '32%',
-                  height: '56%',
-                  background: 'var(--wood-deep)',
-                  opacity: 0.8,
-                  borderRadius: '120px 120px 0 0',
-                }}
-              />
-              <i
-                className="layer"
-                style={{
-                  right: '12%',
-                  top: '12%',
-                  width: 64,
-                  height: 64,
-                  borderRadius: '50%',
-                  background: 'var(--sage)',
-                  opacity: 0.5,
-                }}
-              />
+              <i className="layer portrait-mesh" />
+              <i className="layer portrait-glow" />
               <span className="p-label">AGENT · RAG</span>
             </div>
 
@@ -144,9 +124,8 @@ export default function HomePage() {
         />
       </div>
 
-      {/* ============ 文章：只收 featured 的代表作，一篇都没有就整个收起，不渲染空区块 ============ */}
-      {/* 以后硬核文写完，在 frontmatter 加 featured: true 即恢复该区 */}
-      {featuredPosts.length > 0 ? (
+      {/* ============ 文章：最新 3 篇，让博客始终在首页有一席 ============ */}
+      {latestPosts.length > 0 ? (
         <section className="section" id="posts">
           <div className="wrap">
             <SectionHead
@@ -155,7 +134,7 @@ export default function HomePage() {
               more={`全部 ${posts.length} 篇 →`}
               moreHref="/posts"
             />
-            <PostList posts={featuredPosts} />
+            <PostList posts={latestPosts} />
             <div className="flex between wrap-gap mt-6 flex-center">
               <Link className="link-arrow" href="/posts">
                 按月归档
