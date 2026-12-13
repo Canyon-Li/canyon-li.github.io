@@ -1,8 +1,8 @@
 {
-  "name": "warm-wood-blog",
-  "version": "1.0.0",
+  "name": "canyon-blog",
+  "version": "2.0.0",
   "private": true,
-  "description": "Canyon 的个人网站 · 北欧暖木风格。展示代码项目与文章。",
+  "description": "Canyon 的个人网站 · 余烬曙光双主题。展示代码项目与文章。",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -15,12 +15,15 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "gray-matter": "^4.0.3",
     "marked": "^16.0.0",
     "motion": "^14.14.0",
     "next": "^16.3.6",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "shiki": "^4.6.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
