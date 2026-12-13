@@ -23,6 +23,7 @@ const base = process.env.BASE ?? 'http://127.0.0.1:4173';
 const ICONS = [
   'sun', 'arch', 'hills', 'branch', 'wave', 'rings', 'star', 'dots', 'sprout',
   'diamond', 'arrow', 'moon', 'sign', 'check', 'info', 'spark', 'search', 'up', 'arrow-r',
+  'mail', 'github', 'rss',
 ];
 
 /** 不是页面、因此不该进 sitemap 的路由 */

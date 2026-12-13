@@ -116,6 +116,13 @@ try {
         await sleep(100);
       }
 
+      // 双主题审计：THEME=dark 时把 <html data-theme> 切到深色再跑 axe
+      // （对比度违规按当前生效的令牌组实测，与浅色分开报告）
+      if (process.env.THEME === 'dark') {
+        await evaluate(tab.cdp, "document.documentElement.dataset.theme = 'dark'");
+        await sleep(300);
+      }
+
       // 必须先点亮入场元素，否则 opacity:0 的内容会被 axe 当成不可见而跳过
       await evaluate(
         tab.cdp,

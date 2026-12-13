@@ -566,6 +566,12 @@ try {
     try {
       await goto(tab.cdp, BASE + target.path);
 
+      // 双主题实测：THEME=dark 时切到深色再量（描边/填充都是 rgba，两个主题各是各的渲染色）
+      if (process.env.THEME === 'dark') {
+        await evaluate(tab.cdp, "document.documentElement.dataset.theme = 'dark'");
+        await sleep(300);
+      }
+
       // 入场元素初始 opacity:0，不点亮就量不到（和 a11y.mjs 同一个坑）
       await evaluate(
         tab.cdp,
