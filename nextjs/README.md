@@ -40,7 +40,7 @@ npm run typecheck  # 类型检查
 node scripts/verify.mjs           # 产物自检：页面可达、图标引用、锚点、站内链接、搜索索引
 node scripts/a11y.mjs             # 无障碍审计：axe-core 实测 WCAG 2.1 A/AA（需要 CHROME）
 node scripts/nontext-contrast.mjs # UI 边界对比度实测：WCAG 1.4.11（需要 CHROME）
-node scripts/shot.mjs             # 逐页截图到 .preview/（需要 CHROME）
+node scripts/shot.mjs             # 逐页截图到 .preview/（浅色/深色各一份，需要 CHROME）
 ```
 
 四个脚本共用 `scripts/cdp.mjs`（起 headless Chrome + 极简 CDP 客户端），改协议相关的
