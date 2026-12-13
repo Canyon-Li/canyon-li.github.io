@@ -14,16 +14,64 @@
 /* ---------- A 通用页头 ---------- */
 .page-head{padding-top:72px;padding-bottom:var(--sp-7);}
 
-/* ---------- B 首页 Hero（项目优先：紧凑，让项目尽快出现） ---------- */
-.hero{padding-top:72px;padding-bottom:64px;align-items:center;}
+/* ---------- B 首页 Hero（超大字 + 余烬辉光） ---------- */
+/* hero-section 只包首页 Hero：aurora 辉光层垫在内容后面（z:0），内容列 z:1。
+   overflow 剪掉辉光溢出，避免出现横向滚动条 */
+.hero-section{position:relative;overflow:hidden;}
+.hero{position:relative;z-index:1;padding-top:72px;padding-bottom:64px;align-items:center;}
 .hero-meta{display:flex;gap:var(--sp-5);flex-wrap:wrap;color:var(--muted);}
 .hero-meta .item{display:flex;align-items:center;gap:var(--sp-2);}
 
-/* 肖像占位：拱形画框 + 几何色块（换成自己的照片即可） */
+/* 余烬极光：三枚大半径模糊光斑（琥珀 / 珊瑚 / 灰绿）缓慢漂移。
+   只动 transform（合成层友好）；reduced-motion 由全局兜底暂停。
+   光斑颜色直接引用 ember/sage 令牌，双主题各取各值 */
+.hero-aurora{position:absolute;inset:0;z-index:0;pointer-events:none;}
+.hero-aurora i{
+  position:absolute;display:block;border-radius:50%;
+  filter:blur(72px);opacity:.5;
+}
+.hero-aurora .a1{
+  width:46vw;height:46vw;max-width:640px;max-height:640px;
+  left:-12vw;top:-18vh;background:radial-gradient(closest-side,var(--ember-a),transparent 70%);
+  animation:aurora-drift-1 var(--dur-aurora) ease-in-out infinite alternate;
+}
+.hero-aurora .a2{
+  width:38vw;height:38vw;max-width:520px;max-height:520px;
+  right:-10vw;top:6vh;background:radial-gradient(closest-side,var(--ember-c),transparent 70%);
+  opacity:.26; /* 玫红是全页最饱和的一块,浅色下再压一档,免得抢正文的戏 */
+  animation:aurora-drift-2 calc(var(--dur-aurora) * 1.3) ease-in-out infinite alternate;
+}
+.hero-aurora .a3{
+  width:30vw;height:30vw;max-width:420px;max-height:420px;
+  left:32vw;bottom:-16vh;background:radial-gradient(closest-side,var(--sage),transparent 70%);
+  opacity:.24;
+  animation:aurora-drift-3 calc(var(--dur-aurora) * .8) ease-in-out infinite alternate;
+}
+@keyframes aurora-drift-1{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(6vw,4vh,0) scale(1.12);}}
+@keyframes aurora-drift-2{from{transform:translate3d(0,0,0) scale(1.08);}to{transform:translate3d(-5vw,6vh,0) scale(.94);}}
+@keyframes aurora-drift-3{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(-4vw,-5vh,0) scale(1.15);}}
+/* 深色主题光斑更实：辉光就是深色主题的高光语言 */
+[data-theme="dark"] .hero-aurora i{opacity:.6;}
+[data-theme="dark"] .hero-aurora .a2{opacity:.4;}
+[data-theme="dark"] .hero-aurora .a3{opacity:.26;}
+
+/* 肖像占位：拱形画框 + 余烬渐变 mesh（换成自己的照片即可）。
+   mesh 由两枚 radial 光斑 + 一段对角渐变叠成，全部取令牌 */
 .portrait{position:relative;aspect-ratio:4/5;}
-.portrait .layer{position:absolute;display:block;}
+.portrait .layer{position:absolute;inset:0;display:block;}
+.portrait-mesh{
+  background:
+    radial-gradient(60% 46% at 30% 24%,var(--ember-a),transparent 68%),
+    radial-gradient(52% 40% at 74% 68%,var(--ember-c),transparent 66%),
+    linear-gradient(160deg,var(--wood-tint),var(--bg-alt) 58%,var(--sage-tint));
+  opacity:.85;
+}
+.portrait-glow{
+  background:radial-gradient(42% 34% at 68% 20%,var(--ember-b),transparent 70%);
+  opacity:.5;mix-blend-mode:screen;
+}
 .portrait .p-label{
-  position:absolute;left:22px;top:22px;color:var(--muted);
+  position:absolute;left:22px;top:22px;color:var(--ink);
   letter-spacing:.14em;font-size:11px;font-family:var(--font-mono);
 }
 .stamp-badge{
@@ -145,6 +193,11 @@
 /* 大字引用 */
 .quote-lg{font-family:var(--font-serif);border:0;padding:0;font-size:clamp(20px,2.6vw,27px);line-height:1.7;}
 
+/* ---------- F2 404 ---------- */
+/* 拱门装饰：轮廓走余烬渐变（呼应页脚顶线），不抢 404 大字的戏 */
+.nf-arch{color:var(--wood-deep);opacity:.85;}
+.nf .display{letter-spacing:-.02em;}
+
 /* ---------- G 表单与标签 ---------- */
 .form-note{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--sp-3);min-height:1.5em;}
 .tag-cloud{display:flex;flex-wrap:wrap;gap:var(--sp-3);}
@@ -174,12 +227,16 @@
   position:fixed;inset:0;z-index:var(--z-modal);
   display:flex;justify-content:center;align-items:flex-start;
   padding:12vh var(--gutter) var(--sp-6);
-  background:rgba(51,48,44,.28);
-  backdrop-filter:blur(3px);
+  background:var(--scrim);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
 }
 .search-panel-inner{
   width:100%;max-width:640px;display:flex;flex-direction:column;max-height:76vh;
-  background:var(--bg);border:var(--bw-hair) solid var(--hair);
+  background:var(--glass-bg);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border:var(--bw-line) solid var(--glass-border);
   border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden;
 }
 .search-head{padding:var(--sp-4) var(--sp-5);border-bottom:var(--bw-line) solid var(--hair);flex:none;}

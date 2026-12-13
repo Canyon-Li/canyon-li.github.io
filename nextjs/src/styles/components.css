@@ -1,13 +1,14 @@
 /* ==========================================================================
-   北欧暖木 · Scandinavian Warm Wood
-   组件样式表  assets/style.css
-   ★ 本文件不定义设计令牌 —— 令牌在 assets/tokens.css，页面需先加载它。
+   余烬曙光 · Ember & Dawn
+   组件样式表  src/styles/components.css
+   ★ 本文件不定义设计令牌 —— 令牌在 src/styles/tokens.css（浅色 :root + 深色 [data-theme="dark"]）。
    目录：
-   1 基础重置  2 版式与栅格  3 装饰图形  4 顶部与导航
+   1 基础重置（含全站噪点颗粒）  2 版式与栅格  3 装饰图形  4 顶部与导航
    5 按钮  6 标签与徽章  7 表单  8 卡片  9 引用与提示  10 代码
    11 数据与列表  12 时间线与目录  13 订阅区块  14 页脚与回到顶部
    15 详情页与正文排版  16 工具类与响应式  17 应用层补充（Next.js）
    18 全站动效（开场揭幕 / 页面过渡 / 倾斜与磁性 / 数字与时间线 / 跑马灯 / 进度条）
+   19 余烬主题层（主题切换 / 渐变文字流光 / 指针辉光 / 喝水小人）
    ========================================================================== */
 
 /* ---------- 1 基础重置 ---------- */
@@ -18,6 +19,13 @@ body{
   font-family:var(--font-sans);font-size:var(--fs-body);line-height:var(--lh-normal);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
+/* 全站胶片颗粒：贴在一切之上（z-grain）但不承接交互，透明度由令牌按主题给值。
+   fixed 不随滚动重绘，开销只在合成层 */
+body::after{
+  content:"";position:fixed;inset:0;z-index:var(--z-grain);pointer-events:none;
+  background-image:var(--noise);background-size:160px 160px;
+  opacity:var(--noise-opacity);
+}
 h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0;}
 ul,ol{margin:0;padding:0;list-style:none;}
 a{color:inherit;text-decoration:none;}
@@ -25,6 +33,7 @@ img,svg{display:block;max-width:100%;}
 button,input,select,textarea{font:inherit;color:inherit;}
 hr{border:0;border-top:var(--bw-line) solid var(--hair);margin:var(--sp-7) 0;}
 ::selection{background:var(--wood-tint);color:var(--ink);}
+[data-theme="dark"] ::selection{background:rgba(255,138,92,.32);color:var(--ink);}
 :focus-visible{outline:var(--bw-focus) solid var(--wood-strong);outline-offset:3px;border-radius:var(--r-xs);}
 
 /* ---------- 2 版式与栅格 ---------- */
@@ -45,17 +54,29 @@ hr{border:0;border-top:var(--bw-line) solid var(--hair);margin:var(--sp-7) 0;}
 .eyebrow .dot{width:8px;height:9px;border-radius:999px 999px 0 0;background:var(--sage);flex:none;}
 .eyebrow .dot-wood{background:var(--wood-deep);}
 
-/* 衬线三轨制（参考 swyx.io）：标题轨 / 正文轨用衬线，UI 轨（lede、按钮、卡片标题、列表行）保持 sans */
-.display{font-family:var(--font-serif);font-size:var(--fs-display);line-height:var(--lh-tight);font-weight:var(--fw-bold);letter-spacing:-.01em;}
-.h2{font-family:var(--font-serif);font-size:var(--fs-h2);font-weight:var(--fw-bold);letter-spacing:.01em;}
+/* 四轨制（余烬曙光）：display 轨（Space Grotesk 拉丁 + 系统中文黑体，大标题的「大声」）/
+   serif 轨（长文阅读）/ sans 轨（UI）/ accent 轨（衬线斜体点睛，引言与批注） */
+.display{font-family:var(--font-display);font-size:var(--fs-display);line-height:1.26;font-weight:var(--fw-bold);letter-spacing:-.02em;}
+.display-hero{font-size:var(--fs-display-hero);line-height:var(--lh-tight);letter-spacing:-.025em;}
+.h2{font-family:var(--font-display);font-size:var(--fs-h2);font-weight:var(--fw-bold);letter-spacing:-.01em;}
 .h3{font-size:var(--fs-h3);font-weight:var(--fw-bold);}
 .h4{font-size:var(--fs-h4);font-weight:var(--fw-bold);}
 .lede{margin-top:var(--sp-5);max-width:var(--measure);color:var(--ink-soft);font-size:var(--fs-lg);line-height:var(--lh-loose);}
 .body-sm{font-size:var(--fs-sm);color:var(--muted);line-height:var(--lh-normal);}
 .mono{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.02em;}
-.num{font-variant-numeric:tabular-nums;}
+.num{font-variant-numeric:tabular-nums;font-family:var(--font-display);font-weight:var(--fw-medium);}
 .hl{background:linear-gradient(transparent 66%,var(--wood-tint) 66%);padding:0 2px;}
 .hl-sage{background:linear-gradient(transparent 66%,var(--sage-tint) 66%);padding:0 2px;}
+/* 渐变文字（大胆视觉系的点睛）：只给大号 display 用，小字渐变会读不清。
+   流光 shimmer 在 §19；不支持 background-clip:text 的环境退回木色文字 */
+.hl-grad{
+  background:var(--grad-text);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;padding:0 1px;
+}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+  .hl-grad{background:none;color:var(--wood-dark);}
+}
 
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-5);margin-bottom:var(--sp-7);}
 .sec-head .more{font-size:14px;color:var(--muted);transition:color var(--dur-1) var(--ease);}
@@ -139,51 +160,55 @@ hr{border:0;border-top:var(--bw-line) solid var(--hair);margin:var(--sp-7) 0;}
 
 /* ---------- 4 顶部与导航 ---------- */
 .announce{
-  background:var(--ink);color:#F3EFE7;font-size:var(--fs-sm);
+  background:var(--announce-bg);color:var(--announce-fg);font-size:var(--fs-sm);
   display:flex;align-items:center;justify-content:center;gap:10px;
   padding:9px 20px;text-align:center;
+  border-bottom:var(--bw-line) solid var(--announce-line);
 }
 .announce .pulse{
-  width:6px;height:6px;border-radius:50%;background:var(--wood);flex:none;
+  width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;
   animation:pulse 2.4s ease-in-out infinite;
 }
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.announce a{border-bottom:var(--bw-line) solid rgba(243,239,231,.4);}
+.announce a{border-bottom:var(--bw-line) solid var(--announce-line);}
 
 header.site{
   position:sticky;top:0;z-index:var(--z-header);
-  background:rgba(251,248,243,.88);
-  backdrop-filter:saturate(180%) blur(12px);
+  background:var(--header-bg);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
   border-bottom:var(--bw-line) solid var(--line);
 }
 .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);height:72px;}
-/* 品牌轨：站名走衬线 + 木色文字（对比度 5.2:1 达标）；.mark 拱形 C 自带配色不受影响。
+/* 品牌轨：站名走 display 轨（拉丁落在 Space Grotesk 上），木色文字（两主题都达标）；
+   .mark 是余烬渐变方块 + 近黑暖字，两个主题同一段渐变。
    字号锁在 --fs-h3，不跟随 --fs-reading 级联——读文字号上调时站名不跟着变大 */
 .brand{
   display:flex;align-items:center;gap:var(--sp-3);
-  font-family:var(--font-serif);font-size:var(--fs-h3);
-  font-weight:var(--fw-medium);color:var(--wood-dark);letter-spacing:-.01em;
+  font-family:var(--font-display);font-size:var(--fs-h3);
+  font-weight:var(--fw-bold);color:var(--wood-dark);letter-spacing:-.01em;
 }
 .mark{
-  width:30px;height:30px;border-radius:9px;background:var(--wood);
+  width:30px;height:30px;border-radius:9px;background:var(--grad-cta);
   display:flex;align-items:center;justify-content:center;
-  font-size:14px;color:#4A3A26;font-weight:var(--fw-medium);
+  font-size:14px;color:var(--on-grad);font-weight:var(--fw-bold);
 }
 .nav-links{display:flex;gap:var(--sp-5);font-size:14.5px;color:var(--ink-soft);}
-/* hover 胶囊：边框恒在（transparent），hover 才显形，避免布局位移；::after 下划线展开是本站自有母题，保留 */
+/* hover 胶囊：边框恒在（transparent），hover 才显形，避免布局位移；
+   ::after 下划线展开是本站自有母题，保留——现在填充余烬渐变 */
 .nav-links a{
   position:relative;padding:2px 10px;
   border:var(--bw-line) solid transparent;border-radius:var(--r-sm);
   transition:color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease);
 }
 .nav-links a::after{
-  content:"";position:absolute;left:10px;bottom:0;height:1.5px;width:0;
-  background:var(--wood-deep);transition:width var(--dur-3) var(--ease);
+  content:"";position:absolute;left:10px;bottom:0;height:2px;width:0;border-radius:2px;
+  background:var(--grad-cta);transition:width var(--dur-3) var(--ease);
 }
 .nav-links a:hover{color:var(--ink);border-color:var(--line);}
 .nav-links a:hover::after,.nav-links a[aria-current="page"]::after{width:calc(100% - 20px);}
 .nav-links a[aria-current="page"]{font-weight:var(--fw-medium);}
-.nav-links a[aria-current="page"]::after{background:var(--wood-strong);}
+.nav-links a[aria-current="page"]::after{background:var(--grad-cta);}
 .nav-actions{display:flex;align-items:center;gap:var(--sp-3);}
 .nav-toggle{
   display:none;width:44px;height:44px;border:var(--bw-line) solid var(--hair-strong);
@@ -211,16 +236,33 @@ header.site{
   border:var(--bw-line) solid var(--hair-strong);background:transparent;color:var(--ink);
   cursor:pointer;white-space:nowrap;
   transition:background var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),
-             color var(--dur-2) var(--ease),transform var(--dur-2) var(--ease);
+             color var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),
+             box-shadow var(--dur-2) var(--ease);
 }
 .btn:hover{background:var(--surface);border-color:var(--wood-deep);transform:translateY(var(--lift-hover));}
 .btn:active{transform:translateY(0);}
-.btn-solid{background:var(--ink);color:var(--bg);border-color:var(--ink);}
-.btn-solid:hover{background:#26231F;border-color:#26231F;color:var(--bg);}
+/* 主按钮 = 余烬渐变填充 + hover 扫光。渐变上压近黑暖字（--on-grad，最差 5:1）；
+   hover 不换底色，靠上浮 + 外发光（--glow-ember）+ 扫光 ::after 给反馈 */
+.btn-solid{
+  position:relative;overflow:hidden;
+  background:var(--grad-cta);color:var(--on-grad);border-color:transparent;
+}
+.btn-solid:hover{
+  background:var(--grad-cta);border-color:transparent;color:var(--on-grad);
+  box-shadow:var(--glow-ember);
+}
+.btn-solid::after{
+  content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:34%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-18deg) translateX(-60px);
+  transition:transform var(--dur-enter) var(--ease);
+  pointer-events:none;
+}
+.btn-solid:hover::after{transform:skewX(-18deg) translateX(360px);}
 .btn-wood{background:var(--wood);color:#4A3A26;border-color:var(--wood);}
-.btn-wood:hover{background:var(--wood-deep);border-color:var(--wood-deep);color:#FFF9F2;}
+.btn-wood:hover{background:var(--wood-deep);border-color:var(--wood-deep);color:var(--on-accent);}
 .btn-sage{background:var(--sage-tint);color:var(--sage-text);border-color:transparent;}
-.btn-sage:hover{background:var(--sage);color:#FFFFFF;border-color:transparent;}
+.btn-sage:hover{background:var(--sage);color:var(--on-accent);border-color:transparent;}
 .btn-ghost{border-color:transparent;color:var(--ink-soft);padding:10px 14px;}
 .btn-ghost:hover{background:var(--bg-alt);border-color:transparent;}
 .btn-sm{padding:7px 14px;font-size:var(--fs-sm);}
@@ -287,7 +329,7 @@ header.site{
   transition:border-color var(--dur-1) var(--ease),background var(--dur-1) var(--ease);
 }
 .input::placeholder,.textarea::placeholder{color:var(--muted-2);}
-.input:focus,.textarea:focus,.select:focus{outline:none;border-color:var(--wood-strong);background:#FFFDF9;}
+.input:focus,.textarea:focus,.select:focus{outline:none;border-color:var(--wood-strong);background:var(--field-focus-bg);}
 .textarea{min-height:120px;resize:vertical;line-height:var(--lh-normal);}
 .select{appearance:none;cursor:pointer;
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%236C655D' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -310,7 +352,7 @@ header.site{
 .switch input{appearance:none;width:42px;height:24px;border-radius:var(--r-full);
   background:var(--hair-field);position:relative;cursor:pointer;transition:background var(--dur-2) var(--ease);flex:none;}
 .switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;
-  border-radius:50%;background:#fff;transition:transform var(--dur-2) var(--ease);}
+  border-radius:50%;background:var(--switch-knob);transition:transform var(--dur-2) var(--ease);}
 .switch input:checked{background:var(--sage-deep);}
 .switch input:checked::after{transform:translateX(18px);}
 
@@ -324,7 +366,7 @@ header.site{
   overflow:hidden;
   transition:border-color var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
 }
-.card-hover:hover{border-color:var(--wood-deep);transform:translateY(var(--lift-card));box-shadow:var(--shadow-sm);}
+.card-hover:hover{border-color:var(--wood-deep);transform:translateY(var(--lift-card));box-shadow:var(--glow-card);}
 .card .thumb{aspect-ratio:16/10;background:var(--surface-2);position:relative;overflow:hidden;}
 .card .pad{padding:20px 22px var(--sp-5);}
 .card .meta{font-size:var(--fs-cap);color:var(--muted);margin-top:var(--sp-4);letter-spacing:.04em;}
@@ -376,15 +418,17 @@ blockquote.pull cite{display:block;margin-top:var(--sp-3);font-size:var(--fs-sm)
 .callout-note{background:var(--wood-tint);color:var(--wood-dark);}
 .callout-line{background:transparent;border:1px dashed var(--hair-strong);}
 
-/* ---------- 10 代码（暖色语法高亮，禁止使用默认暗色主题） ---------- */
+/* ---------- 10 代码（Shiki 构建时高亮，颜色经 --shiki-* 令牌随主题切换） ---------- */
 .code{
-  background:var(--bg-alt);border:var(--bw-hair) solid var(--hair);border-radius:var(--r-md);
+  background:var(--code-bg);border:var(--bw-hair) solid var(--code-border);border-radius:var(--r-md);
   padding:var(--sp-5);overflow-x:auto;
-  font-family:var(--font-mono);font-size:var(--fs-xs);line-height:1.85;color:var(--ink-soft);
+  font-family:var(--font-mono);font-size:var(--fs-xs);line-height:1.85;color:var(--shiki-foreground);
 }
-.code .c{color:var(--muted-2);}    /* 注释 */
-.code .k{color:var(--wood-dark);}  /* 令牌名 / 关键字 */
-.code .s{color:var(--sage-text);}  /* 取值 / 字符串 */
+/* shiki 产物 pre.shiki 的配色内联引用 --shiki-*（值在 tokens.css 的两个主题块里），
+   这里只负责容器外观；行内 code 与 .code-inline 维持浅底 chip */
+.shiki, .prose pre.shiki{
+  font-family:var(--font-mono);font-size:var(--fs-sm);line-height:1.85;
+}
 .code-inline{
   font-family:var(--font-mono);font-size:.92em;background:var(--bg-alt);
   border:var(--bw-hair) solid var(--hair);border-radius:var(--r-xs);
@@ -495,10 +539,13 @@ blockquote.pull cite{display:block;margin-top:var(--sp-3);font-size:var(--fs-sm)
 /* ---------- 14 页脚与回到顶部 ---------- */
 footer.site{
   padding:var(--sp-8) 0 var(--sp-9);
-  border-top:var(--bw-line) solid var(--wood-deep); /* 页脚金色顶线，页面的收笔 */
+  /* 页脚余烬顶线，页面的收笔：gradient 走 border-image，1px 拉伸即可 */
+  border-top:2px solid transparent;
+  border-image:var(--grad-full) 1;
 }
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.8fr));gap:var(--sp-8);}
-.foot-grid h4{font-size:var(--fs-sm);color:var(--muted);font-weight:var(--fw-medium);letter-spacing:.06em;margin-bottom:var(--sp-4);}
+/* 站点页脚用的是 h3（标题层级不跳），历史样式写的是 h4 —— 两个都接住 */
+.foot-grid h3,.foot-grid h4{font-size:var(--fs-sm);color:var(--muted);font-weight:var(--fw-medium);letter-spacing:.06em;margin-bottom:var(--sp-4);}
 .foot-grid ul li{padding:6px 0;}
 .foot-grid a{font-size:14px;color:var(--ink-soft);transition:color var(--dur-1) var(--ease);}
 .foot-grid a:hover{color:var(--wood-dark);}
@@ -512,7 +559,8 @@ footer.site{
 .to-top{
   position:fixed;right:28px;bottom:28px;z-index:var(--z-top);
   width:44px;height:44px;border-radius:var(--r-full);
-  background:var(--surface);border:var(--bw-line) solid var(--hair-strong);color:var(--ink);
+  background:var(--glass-bg);border:var(--bw-line) solid var(--glass-border);color:var(--ink);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   box-shadow:var(--shadow-md);opacity:0;visibility:hidden;transform:translateY(8px);
   transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease),visibility var(--dur-3);
@@ -569,9 +617,9 @@ footer.site{
   color:var(--wood-dark);font-family:var(--font-mono);font-size:var(--fs-sm);
 }
 .prose pre{
-  background:var(--bg-alt);border:var(--bw-hair) solid var(--hair);border-radius:var(--r-md);
+  background:var(--code-bg);border:var(--bw-hair) solid var(--code-border);border-radius:var(--r-md);
   padding:var(--sp-5);overflow-x:auto;font-family:var(--font-mono);
-  font-size:var(--fs-sm);line-height:1.85;color:var(--ink-soft);
+  font-size:var(--fs-sm);line-height:1.85;color:var(--shiki-foreground);
 }
 .prose img{border-radius:var(--r-md);border:var(--bw-hair) solid var(--hair);}
 .prose hr{margin:var(--sp-8) 0;}
@@ -742,7 +790,7 @@ footer.site{
 .card.card-tilt.is-settling{
   transition:transform var(--dur-tilt) var(--ease-spring),border-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
 }
-.card.card-tilt:hover{border-color:var(--wood-deep);box-shadow:var(--shadow-md);}
+.card.card-tilt:hover{border-color:var(--wood-deep);box-shadow:var(--glow-card);}
 
 /* 彩蛋一 · 磁性按钮：--mx/--my 由 useMagnetic 写入；基础态是恒等 transform，
    悬停仍保留按钮自身的 --lift-hover 位移 */
@@ -781,9 +829,88 @@ footer.site{
 }
 @keyframes announce-scroll{to{transform:translateX(-100%);}}
 
-/* 彩蛋二 · 阅读进度条：文章详情页顶部的 2px 木色细线，scaleX 随滚动填充，不占布局 */
+/* 彩蛋二 · 阅读进度条：文章详情页顶部的 2px 余烬细线，scaleX 随滚动填充，不占布局 */
 .read-bar{
   position:fixed;left:0;top:0;z-index:var(--z-drawer);
-  width:100%;height:var(--readbar-h);background:var(--wood-deep);
+  width:100%;height:var(--readbar-h);background:var(--grad-cta);
   transform:scaleX(0);transform-origin:0 50%;pointer-events:none;
+}
+
+/* ---------- 19 余烬主题层（主题切换 / 渐变文字流光 / 指针辉光 / 喝水小人） ---------- */
+
+/* 主题切换按钮：两个图标常驻 DOM，按当前主题显示对应的一个（水合前 CSS 就能选对，
+   避免闪错图标）；玻璃小圆钮与 nav-search 同族 */
+.theme-toggle{
+  width:34px;height:34px;padding:0;border-radius:var(--r-full);
+  border:var(--bw-line) solid var(--line);background:var(--surface);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  color:var(--ink-soft);
+  transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),
+             transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+.theme-toggle:hover{border-color:var(--wood-deep);color:var(--wood-dark);transform:translateY(var(--lift-hover));}
+.theme-toggle .ico-sun,.theme-toggle .ico-moon{width:16px;height:16px;}
+/* 浅色主题显示「月亮」（点击进入黑夜）；深色主题显示「太阳」 */
+:root .theme-toggle .ico-sun,[data-theme="light"] .theme-toggle .ico-sun{display:none;}
+:root .theme-toggle .ico-moon,[data-theme="light"] .theme-toggle .ico-moon{display:block;}
+[data-theme="dark"] .theme-toggle .ico-sun{display:block;}
+[data-theme="dark"] .theme-toggle .ico-moon{display:none;}
+
+/* 渐变文字流光：背景从 100% 拉宽到 220%，让色停缓慢流过文字。
+   reduced-motion 下由全局兜底停掉动画，渐变停在起始帧（依然好看） */
+@keyframes hl-shimmer{
+  0%{background-position:0% 50%;}
+  100%{background-position:200% 50%;}
+}
+.hl-grad{
+  background-size:220% 100%;
+  animation:hl-shimmer var(--dur-shimmer) linear infinite alternate;
+}
+
+/* 指针辉光：ClientFx 在 body 尾部挂一枚 fixed 的余烬光斑，跟随指针（rAF + 短线性），
+   mix-blend-mode:screen 让它只在深色主题「发光」，浅色主题退化为极淡的暖晕。
+   触摸设备 / reduced-motion 下 JS 不挂载，此规则只是终态 */
+.cursor-glow{
+  position:fixed;left:0;top:0;z-index:var(--z-top);pointer-events:none;
+  width:var(--glow-size);height:var(--glow-size);
+  margin:calc(var(--glow-size) / -2) 0 0 calc(var(--glow-size) / -2);
+  border-radius:50%;
+  background:radial-gradient(closest-side,var(--ember-b),transparent 72%);
+  opacity:.1;mix-blend-mode:screen;
+  will-change:transform;
+}
+
+/* 喝水小人（阅读彩蛋）：文章页右下角、回到顶部按钮上方；
+   水位由组件写 --drink-level（1 满 → 0 空），水面高度 = 11.5px * level */
+.drink-buddy{
+  position:fixed;right:28px;bottom:88px;z-index:var(--z-top);
+  width:96px;pointer-events:none;
+  color:var(--wood-deep);
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,.14));
+}
+.drink-buddy-art{width:100%;height:auto;overflow:visible;}
+/* 水块从杯口往下「喝空」：y 从满杯口(34.5)到杯底(46)，高度同步收缩 */
+.drink-buddy .db-water{
+  transform-origin:50% 100%;
+  transform:scaleY(var(--drink-level,1));
+  transition:transform var(--dur-3) linear;
+}
+/* 平时表情：圆眼 + 抿嘴；喝完：换成弯弯眼大笑（is-done 由组件挂上） */
+.drink-buddy .db-face-happy{opacity:0;transition:opacity var(--dur-2) var(--ease);}
+.drink-buddy .db-mouth{opacity:1;transition:opacity var(--dur-2) var(--ease);}
+.drink-buddy.is-done .db-face-happy{opacity:1;}
+.drink-buddy.is-done .db-eye,.drink-buddy.is-done .db-mouth{opacity:0;}
+/* 彩蛋台词：默认收起，喝完冒出来 */
+.drink-buddy-say{
+  position:absolute;right:calc(100% + 8px);top:14px;white-space:nowrap;
+  background:var(--surface);border:var(--bw-line) solid var(--glass-border);
+  border-radius:var(--r-full);padding:6px 12px;
+  font-size:var(--fs-cap);color:var(--ink-soft);
+  box-shadow:var(--shadow-md);
+  opacity:0;transform:translateY(4px);pointer-events:none;
+  transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease);
+}
+.drink-buddy.is-done .drink-buddy-say{opacity:1;transform:translateY(0);}
+@media (max-width:860px){
+  .drink-buddy{width:72px;right:18px;bottom:82px;}
 }
