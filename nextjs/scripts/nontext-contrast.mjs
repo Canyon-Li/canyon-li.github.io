@@ -264,14 +264,6 @@ const CHECKS = [
     basis: '例外①：装饰性竖条，引用语义由 <blockquote> 承载',
   },
   {
-    id: 'stat-divider',
-    label: '数据分隔线（.stat border-left）',
-    selector: '.stat',
-    kind: 'border',
-    duty: 'except',
-    basis: '例外①：分隔线，数字与标签各自已表达内容',
-  },
-  {
     id: 'toc-rail',
     label: '目录导轨（.toc border-left）',
     selector: '.toc',

@@ -127,7 +127,7 @@
   .works-featured .grid-3 > .card:first-child .thumb{aspect-ratio:auto;height:100%;}
   .works-featured .grid-3 > .card:first-child .pad{
     display:flex;flex-direction:column;justify-content:center;
-    padding:clamp(28px,3vw,48px);
+    padding:clamp(var(--sp-6),3vw,var(--sp-8));
   }
 }
 

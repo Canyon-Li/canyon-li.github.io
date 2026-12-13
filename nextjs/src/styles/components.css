@@ -357,7 +357,9 @@ header.site{
 .search .input{padding-left:42px;}
 .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);}
 
-/* ---------- 8 卡片 ---------- */
+/* ---------- 8 卡片 ----------
+   两种交互语言：可点卡片（.card-hover、.proj-nav a）用「描边 + 上浮 + 余烬辉光」；
+   列表行（.posts a）用「底色 + 缩进」。.tile 是纯内容面板，没有悬停反馈。 */
 .card{
   background:var(--surface);border:var(--bw-hair) solid var(--hair);border-radius:var(--r-md);
   overflow:hidden;
@@ -365,7 +367,7 @@ header.site{
 }
 .card-hover:hover{border-color:var(--wood-deep);transform:translateY(var(--lift-card));box-shadow:var(--glow-card);}
 .card .thumb{aspect-ratio:16/10;background:var(--surface-2);position:relative;overflow:hidden;}
-.card .pad{padding:20px 22px var(--sp-5);}
+.card .pad{padding:var(--sp-5);}
 .card .meta{font-size:var(--fs-cap);color:var(--muted);margin-top:var(--sp-4);letter-spacing:.04em;}
 .card p{margin-top:var(--sp-2);}
 .card-line{background:transparent;border:0;border-top:var(--bw-line) solid var(--hair);border-radius:0;}
@@ -392,9 +394,8 @@ header.site{
 
 .tile{
   background:var(--surface);border:var(--bw-hair) solid var(--hair);border-radius:var(--r-md);
-  padding:var(--sp-5);transition:border-color var(--dur-2) var(--ease);
+  padding:var(--sp-5);
 }
-.tile:hover{border-color:var(--wood-deep);}
 .tile-tint{background:var(--bg-alt);border-color:transparent;}
 .tile-sage{background:var(--sage-tint);border-color:transparent;}
 .tile-wood{background:var(--wood-tint);border-color:transparent;}
@@ -432,13 +433,12 @@ blockquote.pull cite{display:block;margin-top:var(--sp-3);font-size:var(--fs-sm)
   padding:1px 5px;color:var(--ink-soft);
 }
 
-/* ---------- 11 数据与列表 ---------- */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;}
-.stat{padding:0 var(--sp-6);border-left:var(--bw-line) solid var(--hair);}
-.stat:first-child{border-left:0;padding-left:0;}
+/* ---------- 11 数据与列表 ----------
+   统计数字住 .stat-grid（auto-fit + gap），不再有分隔线容器 .stats——
+   数字与标签本身已表达内容，间隔靠 gap 呼吸。 */
 .stat .n{font-size:34px;font-weight:var(--fw-medium);letter-spacing:-.02em;line-height:1.2;}
-.stat .n span{font-size:15px;color:var(--muted);font-weight:var(--fw-regular);margin-left:6px;}
-.stat .l{font-size:var(--fs-sm);color:var(--muted);margin-top:6px;}
+.stat .n span{font-size:15px;color:var(--muted);font-weight:var(--fw-regular);margin-left:var(--sp-2);}
+.stat .l{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--sp-2);}
 
 .progress{height:6px;border-radius:var(--r-full);background:var(--bg-alt);overflow:hidden;}
 .progress i{display:block;height:100%;background:var(--wood);border-radius:inherit;}
@@ -627,9 +627,9 @@ footer.site{
 .proj-nav a{
   display:block;padding:var(--sp-5);border:var(--bw-hair) solid var(--hair);
   border-radius:var(--r-md);background:var(--surface);
-  transition:border-color var(--dur-2) var(--ease),transform var(--dur-2) var(--ease);
+  transition:border-color var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
 }
-.proj-nav a:hover{border-color:var(--wood-deep);transform:translateY(var(--lift-hover));}
+.proj-nav a:hover{border-color:var(--wood-deep);transform:translateY(var(--lift-card));box-shadow:var(--glow-card);}
 .proj-nav .dir{font-size:var(--fs-cap);color:var(--muted);letter-spacing:.04em;}
 .proj-nav .name{font-size:var(--fs-h4);font-weight:var(--fw-medium);margin-top:6px;}
 .proj-nav .to-end{text-align:right;}
@@ -664,9 +664,6 @@ footer.site{
   .grid-2{grid-template-columns:1fr;}
   .nav-links{display:none;}
   .nav-toggle{display:flex;}
-  .stats{grid-template-columns:1fr;gap:var(--sp-5);}
-  .stat{padding:0;border-left:0;border-top:var(--bw-line) solid var(--hair);padding-top:20px;}
-  .stat:first-child{border-top:0;padding-top:0;}
   .posts a{grid-template-columns:1fr;gap:var(--sp-2);padding:22px 6px;}
   .posts .idx,.posts .go{display:none;}
   .posts .date{order:2;}
